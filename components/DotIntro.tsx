@@ -19,8 +19,8 @@ const T = {
 
 const DOTS_URL = "/intro/dots.bin";
 const PHOTO_URL = "/intro/photo.webp";
-const REVEAL_MS = 3600;
-const AUTO_ENTER_MS = 1500; // photo stays this long after the reveal, then the portfolio opens
+const REVEAL_MS = 2200;
+const AUTO_ENTER_MS = 900; // photo stays this long after the reveal, then the portfolio opens
 const BAND_TOP = 1.15;
 const BAND_BOTTOM = -1.3;
 
@@ -325,7 +325,7 @@ export default function DotIntro({ lang = "en", word = "DEVELOPER" }: { lang?: "
       if (phase === "exit") return;
       setPhase("exit");
       setLeaving(true);
-      window.setTimeout(() => !disposed && finish(), 750);
+      window.setTimeout(() => !disposed && finish(), 450);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter") {
@@ -386,7 +386,7 @@ export default function DotIntro({ lang = "en", word = "DEVELOPER" }: { lang?: "
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         setPct(100);
-        window.setTimeout(() => !disposed && setPhase("fly"), 350);
+        window.setTimeout(() => !disposed && setPhase("fly"), 150);
       })
       .catch((e) => {
         console.warn("[intro]", e);
@@ -405,14 +405,14 @@ export default function DotIntro({ lang = "en", word = "DEVELOPER" }: { lang?: "
       let fly = 0, sweep = 9, dustA = 0;
 
       if (phase === "fly") {
-        fly = clamp01(pt / 2100);
+        fly = clamp01(pt / 1300);
         if (fly >= 1) setPhase("sweep");
       } else if (phase !== "load") fly = 1;
       if (phase === "sweep") {
-        sweep = 1.15 - ease(clamp01(pt / 1500)) * 2.5;
-        if (pt > 1500) setPhase("live");
+        sweep = 1.15 - ease(clamp01(pt / 900)) * 2.5;
+        if (pt > 900) setPhase("live");
       }
-      if (phase !== "load") dustA = 0.9 * clamp01((phase === "fly" ? pt : 2000) / 2000);
+      if (phase !== "load") dustA = 0.9 * clamp01((phase === "fly" ? pt : 1300) / 1300);
 
       // head target
       // the bust stays facing forward; the cursor only parts the dots (see the shader)
@@ -427,7 +427,7 @@ export default function DotIntro({ lang = "en", word = "DEVELOPER" }: { lang?: "
       pitch += (tPitch - pitch) * kf;
       mouseOn += ((tracking && moved ? 1 : 0) - mouseOn) * (1 - Math.exp(-dt * 4));
 
-      if (phase === "front" && pt > 650 && Math.abs(yaw) + Math.abs(pitch) < 0.02) setPhase("reveal");
+      if (phase === "front" && pt > 350 && Math.abs(yaw) + Math.abs(pitch) < 0.02) setPhase("reveal");
       if (phase === "reveal") {
         band = BAND_TOP + (BAND_BOTTOM - BAND_TOP) * ease(clamp01(pt / REVEAL_MS));
         if (pt >= REVEAL_MS) setPhase("revealed");

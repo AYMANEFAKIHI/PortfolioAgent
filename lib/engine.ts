@@ -59,7 +59,7 @@ export interface Engine {
 const NAMES = ["Scout", "Layout", "Typeset", "Motion", "QA", "Deploy", "Copy", "Lint", "Index", "Render", "Palette", "Review"];
 const COLORS = ["#22d3ee", "#a3e635", "#facc15", "#f472b6", "#fb923c", "#34d399", "#7dd3fc", "#fde047", "#5eead4", "#fda4af", "#86efac", "#fdba74"];
 const MAX_BUILDING = 6;
-const BOOT_MS = 1000;
+const BOOT_MS = 600;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
