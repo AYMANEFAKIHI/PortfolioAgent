@@ -337,7 +337,7 @@ export function getContent(lang: Lang) {
     stats: [
       { value: "5 000+", label: "étudiants et enseignants servis dans le réseau EMSI" },
       { value: "12", label: "projets livrés" },
-      { value: "31", label: "certifications" },
+      { value: "32", label: "certifications" },
     ],
     projects: projEn.map((p) => ({ ...p, ...projFr[p.n] })),
     skillGroups: [

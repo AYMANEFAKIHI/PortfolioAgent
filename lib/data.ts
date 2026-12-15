@@ -39,7 +39,7 @@ export const seo = {
 export const stats = [
   { value: "5,000+", label: "students and faculty served across the EMSI network" },
   { value: "12", label: "shipped projects" },
-  { value: "31", label: "certifications" },
+  { value: "32", label: "certifications" },
 ];
 
 export type Project = {
