@@ -4,6 +4,8 @@ import type { Lang } from "./content";
 type Raw = { slug: string; title: string; issuer: string; date: string }; // date: YYYY-MM or YYYY-MM-DD
 
 const RAW: Raw[] = [
+  { slug: "duke-introduction-to-machine-learning", title: "Introduction to Machine Learning", issuer: "Coursera (Duke University)", date: "2026-12-06" },
+  { slug: "nosql-systems-unam", title: "NoSQL systems", issuer: "Coursera (Universidad Nacional Autónoma de México)", date: "2026-11-06" },
   { slug: "oci-architect-associate", title: "Oracle Cloud Infrastructure Certified Architect Associate", issuer: "Oracle University", date: "2026-10-17" },
   { slug: "aws-cloud-practitioner-essentials", title: "AWS Cloud Practitioner Essentials (Français)", issuer: "AWS Training & Certification", date: "2026-07-06" },
   { slug: "introduction-to-software-development", title: "Introduction to Software Development", issuer: "Coursera (Amazon)", date: "2026-04-04" },
