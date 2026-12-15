@@ -9,8 +9,8 @@ import { getCertificateFiles } from "../lib/certificates";
 const root = path.join(__dirname, "..");
 const pub = (p: string) => path.join(root, "public", p);
 
-test("11 projects with unique slugs and a case study each (EN + FR)", () => {
-  assert.equal(projects.length, 11);
+test("12 projects with unique slugs and a case study each (EN + FR)", () => {
+  assert.equal(projects.length, 12);
   assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length);
   for (const p of projects) {
     const c = cases[p.n];

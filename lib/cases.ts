@@ -168,4 +168,28 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
       results: "A accompagné plus de 200 étudiants dans la préparation de leur TIPE, avec un taux de réussite annoncé de 95 % et des étudiants admis dans plus de 50 grandes écoles.",
     },
   },
+  "12": {
+    en: {
+      intro: "RAG Track is a set of three retrieval-augmented generation (RAG) assistants that anyone can download and run on their own computer, plus the website that presents and distributes them. Each assistant answers with sources.",
+      problem: "The goal was to let someone download a RAG assistant, add their own API key and ask their documents, with the key staying on their own computer and never passing through a website.",
+      solution: [
+        { label: "Three assistants", text: "A Knowledge Assistant that reads PDF, Word, Markdown, text, CSV and EPUB files and cites the file and the page or section; a Research Paper Assistant that answers with page-level citations over 18 arXiv papers; and an Agentic Research Assistant that plans, uses tools and checks its own answer." },
+        { label: "Local launcher", text: "A launcher (START.command on macOS, START.bat on Windows) installs what is needed, asks for the provider and the API key once, and saves the key in a .env file on the user's computer. Projects 02 and 03 use Docker." },
+        { label: "Download site", text: "Built with React, Vite, TypeScript and Tailwind CSS and published as a static site: six packages, each with its size and SHA-256, a note that the key is never sent to the site, and a version that still offers the downloads without JavaScript." },
+        { label: "Quality checks", text: "Automated browser tests (Playwright) and accessibility checks (axe) run on the site, in light and dark themes." },
+      ],
+      results: "Published online with six downloadable packages (three projects, for macOS and Windows). The site has no analytics, cookies, forms or backend, and no field for an API key. The launchers have not yet been tested on every platform.",
+    },
+    fr: {
+      intro: "RAG Track est un ensemble de trois assistants de génération augmentée par la recherche (RAG) que chacun peut télécharger et exécuter sur son propre ordinateur, avec le site qui les présente et les distribue. Chaque assistant répond en citant ses sources.",
+      problem: "L'objectif : permettre de télécharger un assistant RAG, d'ajouter sa propre clé API et d'interroger ses documents, la clé restant sur son ordinateur sans jamais passer par un site web.",
+      solution: [
+        { label: "Trois assistants", text: "Un Knowledge Assistant qui lit les fichiers PDF, Word, Markdown, texte, CSV et EPUB et cite le fichier et la page ou la section ; un Research Paper Assistant qui répond avec des citations au niveau de la page sur 18 articles arXiv ; et un Agentic Research Assistant qui planifie, utilise des outils et vérifie sa propre réponse." },
+        { label: "Lanceur local", text: "Un lanceur (START.command sur macOS, START.bat sur Windows) installe ce qu'il faut, demande une seule fois le fournisseur et la clé API, et enregistre la clé dans un fichier .env sur l'ordinateur de l'utilisateur. Les projets 02 et 03 utilisent Docker." },
+        { label: "Site de téléchargement", text: "Construit avec React, Vite, TypeScript et Tailwind CSS et publié comme site statique : six paquets, chacun avec sa taille et son SHA-256, une mention que la clé n'est jamais envoyée au site, et une version qui propose toujours les téléchargements sans JavaScript." },
+        { label: "Contrôles qualité", text: "Des tests de navigateur automatisés (Playwright) et des contrôles d'accessibilité (axe) sont exécutés sur le site, en thèmes clair et sombre." },
+      ],
+      results: "Publié en ligne avec six paquets à télécharger (trois projets, pour macOS et Windows). Le site n'a ni analytics, ni cookies, ni formulaires, ni backend, et aucun champ pour une clé API. Les lanceurs n'ont pas encore été testés sur toutes les plateformes.",
+    },
+  },
 };

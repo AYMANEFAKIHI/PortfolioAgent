@@ -280,6 +280,14 @@ const projFr: Record<string, { category: string; bullets: string[] }> = {
       "Comprend des simulations expérimentales, de la préparation à l'oral et du mentorat scientifique.",
     ],
   },
+  "12": {
+    category: "IA / Génération augmentée par la recherche",
+    bullets: [
+      "Trois assistants RAG à télécharger, qui répondent à partir de vos documents ou d'articles de recherche et citent leurs sources.",
+      "Chacun s'exécute sur votre ordinateur avec votre propre clé API (Groq, Google Gemini ou Anthropic). Le site ne la reçoit jamais.",
+      "Page de téléchargement avec paquets macOS et Windows, vérification SHA-256 et solution de repli sans JavaScript.",
+    ],
+  },
 };
 
 export function getContent(lang: Lang) {
@@ -328,7 +336,7 @@ export function getContent(lang: Lang) {
       "Développeur Full Stack basé à Rabat, au Maroc. Spécialisé en Next.js, Node.js et applications web évolutives. Des plateformes utilisées par plus de 5 000 utilisateurs.",
     stats: [
       { value: "5 000+", label: "étudiants et enseignants servis dans le réseau EMSI" },
-      { value: "11", label: "projets livrés" },
+      { value: "12", label: "projets livrés" },
       { value: "28", label: "certifications" },
     ],
     projects: projEn.map((p) => ({ ...p, ...projFr[p.n] })),

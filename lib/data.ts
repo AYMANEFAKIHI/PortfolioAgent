@@ -38,7 +38,7 @@ export const seo = {
 
 export const stats = [
   { value: "5,000+", label: "students and faculty served across the EMSI network" },
-  { value: "11", label: "shipped projects" },
+  { value: "12", label: "shipped projects" },
   { value: "28", label: "certifications" },
 ];
 
@@ -198,6 +198,20 @@ export const projects: Project[] = [
     tech: ["React", "Vite", "Tailwind CSS"],
     live: "https://tipecpge.vercel.app/",
     code: null, // (none provided) -> hidden
+  },
+  {
+    n: "12",
+    slug: "rag-track",
+    title: "RAG Track",
+    category: "AI / Retrieval-Augmented Generation",
+    bullets: [
+      "Three downloadable RAG assistants that answer from your own documents or from research papers and cite their sources.",
+      "Each one runs on your computer with your own API key (Groq, Google Gemini or Anthropic). The website never receives it.",
+      "Download page with macOS and Windows packages, SHA-256 checks and a fallback that works without JavaScript.",
+    ],
+    tech: ["React", "Vite", "TypeScript", "Tailwind CSS", "Python", "Docker", "Qdrant", "Google Gemini AI"],
+    live: "https://rag-track.vercel.app/",
+    code: "https://github.com/AYMANEFAKIHI/rag-track",
   },
 ];
 

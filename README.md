@@ -69,6 +69,6 @@ Add a custom domain in Vercel under Project → Settings → Domains and follow 
 | **Testimonials** | Add `{ quote, name, role }` objects to `testimonials` in `lib/data.ts`. Empty → section hidden. Only add real quotes. |
 | **404 page, sitemap, robots, social card** | `app/not-found.tsx`, `app/sitemap.ts`, `app/robots.ts`, `public/og.jpg`.  |
 | **Easter egg** | Konami code (↑ ↑ ↓ ↓ ← → ← → B A) sends the robots roaming for a few seconds (when agents are on). |
-| **Checks** | `npm run check` = typecheck + data tests (11 projects, case studies in EN/FR, certificate files exist, no phone numbers in source, EN/FR key parity). |
+| **Checks** | `npm run check` = typecheck + data tests (12 projects, case studies in EN/FR, certificate files exist, no phone numbers in source, EN/FR key parity). |
 
 Set `NEXT_PUBLIC_SITE_URL` to your final domain (e.g. `https://aymanefakihi.com`) in Vercel so the sitemap, canonical and social-card URLs are correct.
