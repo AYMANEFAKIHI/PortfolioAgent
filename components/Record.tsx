@@ -80,7 +80,7 @@ export default function Record({ c }: { c: Content }) {
                 <Award size={24} aria-hidden />
               </span>
               <div>
-                <div className="font-display text-5xl leading-none text-white">28</div>
+                <div className="font-display text-5xl leading-none text-white">{getCertificateFiles(c.lang).length}</div>
                 <div className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-zinc-400">{c.ui.certLabel}</div>
               </div>
             </div>
