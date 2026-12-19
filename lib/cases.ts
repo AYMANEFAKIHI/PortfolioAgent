@@ -168,6 +168,30 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
       results: "A accompagné plus de 200 étudiants dans la préparation de leur TIPE, avec un taux de réussite annoncé de 95 % et des étudiants admis dans plus de 50 grandes écoles.",
     },
   },
+  "13": {
+    en: {
+      intro: "A digital register for the Province of Sidi Kacem that tracks administrative files and mail from the first day to the last, shared by agents and citizens. Built as my PFA project in 2026.",
+      problem: "Administrative files and mail pass through several divisions, and citizens have no simple way to know where their file stands. The goal was a single, traceable register where every step is recorded, citizens can follow progress without creating an account, and sensitive data stays protected.",
+      solution: [
+        { label: "How it works", text: "A file is registered at the counter, by mail or from the citizen portal and receives a tracking code automatically (format SK-YYYY-NNNNNN). The responsible division processes it and forwards it if needed, and every step is logged in the history. The citizen follows progress at any time with the code." },
+        { label: "Security by design", text: "Access is restricted by role and by division at database level with PostgreSQL Row Level Security, not only in the interface. The history is append-only: events can never be edited or deleted. The citizen portal never shows phone, email or national ID, only the progress of the file." },
+        { label: "Smart assistance", text: "Each new file is analysed and a suggested type and priority are offered to the agent, always editable before validation. After a number of exchanges, a factual summary is generated automatically to speed up taking a file back over." },
+        { label: "Bilingual interface", text: "French and Arabic, with a layout adapted to each reading direction. Roles: agent, division head and administrator, each seeing only what belongs to their function." },
+      ],
+      results: "A working, deployed platform delivered as my 2026 PFA project for the Province of Sidi Kacem, combining a public tracking portal for citizens with a secured workspace for agents.",
+    },
+    fr: {
+      intro: "Un registre numérique pour la Province de Sidi Kacem qui suit les dossiers et le courrier administratifs du premier au dernier jour, partagé entre agents et citoyens. Réalisé dans le cadre de mon PFA en 2026.",
+      problem: "Les dossiers et le courrier administratifs passent par plusieurs divisions, et les citoyens n'ont aucun moyen simple de savoir où en est leur dossier. L'objectif : un registre unique et traçable où chaque étape est enregistrée, où le citoyen suit l'avancement sans créer de compte, et où les données sensibles restent protégées.",
+      solution: [
+        { label: "Fonctionnement", text: "Un dossier est enregistré au guichet, par courrier ou depuis le portail citoyen et reçoit automatiquement un code de suivi (format SK-AAAA-NNNNNN). La division concernée l'instruit et le transmet si besoin, et chaque étape est journalisée dans l'historique. Le citoyen suit l'avancement à tout moment avec son code." },
+        { label: "Sécurité par conception", text: "L'accès est restreint par rôle et par division au niveau de la base de données avec PostgreSQL Row Level Security, et pas seulement dans l'interface. L'historique est en ajout seul : aucun événement ne peut être modifié ni supprimé. Le portail citoyen n'affiche jamais téléphone, email ou CIN, uniquement l'avancement du dossier." },
+        { label: "Aide intelligente", text: "Chaque nouveau dossier est analysé et une suggestion de type et de priorité est proposée à l'agent, toujours modifiable avant validation. Passé un certain nombre d'échanges, un résumé factuel se génère automatiquement pour accélérer la reprise d'un dossier." },
+        { label: "Interface bilingue", text: "Français et arabe, avec une mise en page adaptée au sens de lecture de chaque langue. Rôles : agent, chef de division et administrateur, chacun n'accédant qu'à ce qui relève de sa fonction." },
+      ],
+      results: "Une plateforme fonctionnelle et déployée, livrée dans le cadre de mon PFA 2026 pour la Province de Sidi Kacem, qui associe un portail public de suivi pour les citoyens à un espace sécurisé pour les agents.",
+    },
+  },
   "12": {
     en: {
       intro: "RAG Track is a set of three retrieval-augmented generation (RAG) assistants that anyone can download and run on their own computer, plus the website that presents and distributes them. Each assistant answers with sources.",

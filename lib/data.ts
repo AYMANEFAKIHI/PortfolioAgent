@@ -20,9 +20,9 @@ export const profile = {
 };
 
 export const seo = {
-  title: "Aymane Fakihi | Full Stack Developer & Designer",
+  title: "Aymane Fakihi | Software & Cloud Engineering Student, PFA 2027",
   description:
-    "Full Stack Developer based in Rabat, Morocco. Specializing in Next.js, Node.js and scalable web applications. Building platforms used by 5,000+ users.",
+    "Software & Cloud Engineering student in Rabat, Morocco, seeking a PFA internship in 2027. Full-stack (Next.js, Node.js, PostgreSQL), cloud and AI projects, including platforms used by 5,000+ users.",
   keywords: [
     "Aymane Fakihi",
     "Full Stack Developer",
@@ -39,7 +39,7 @@ export const seo = {
 
 export const stats = [
   { value: "5,000+", label: "students and faculty served across the EMSI network" },
-  { value: "12", label: "shipped projects" },
+  { value: "13", label: "shipped projects" },
   { value: "32", label: "certifications" },
 ];
 
@@ -214,6 +214,20 @@ export const projects: Project[] = [
     live: "https://rag-track.vercel.app/",
     code: "https://github.com/AYMANEFAKIHI/rag-track",
   },
+  {
+    n: "13",
+    slug: "suivi-dossiers-sidi-kacem",
+    title: "Suivi de dossiers, Province de Sidi Kacem",
+    category: "GovTech / Administrative Platform (PFA 2026)",
+    bullets: [
+      "Bilingual (French/Arabic) platform to track the administrative files and mail of the Province of Sidi Kacem, shared by agents and citizens.",
+      "Data secured at database level with PostgreSQL Row Level Security, role-based access and a tamper-proof, append-only history.",
+      "Account-free tracking by code for citizens, with automatic classification suggestions and file summaries.",
+    ],
+    tech: ["PostgreSQL", "Row Level Security", "Bilingual FR/AR", "Role-based access"],
+    live: "https://suivi-dossiers-sidi-kacem.vercel.app/",
+    code: null, // (private, institutional project) -> hidden
+  },
 ];
 
 export const skillGroups: { title: string; items: string[] }[] = [
@@ -260,7 +274,7 @@ export const experience = [
     role: "Project Lead",
     org: "TIPE (CPGE), technical project",
     place: "Meknès / Rabat, Morocco",
-    dates: "2022 – 2024",
+    dates: "2022 – Present",
     bullets: [
       "Designed and built a complete technical project spanning data processing, embedded systems and software architecture.",
       "Led prototype development, technical documentation and performance analysis from concept to working system.",

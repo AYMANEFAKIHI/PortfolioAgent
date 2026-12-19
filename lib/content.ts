@@ -286,6 +286,14 @@ const projFr: Record<string, { category: string; bullets: string[] }> = {
       "Comprend des simulations expérimentales, de la préparation à l'oral et du mentorat scientifique.",
     ],
   },
+  "13": {
+    category: "GovTech / Plateforme administrative (PFA 2026)",
+    bullets: [
+      "Plateforme bilingue (français/arabe) de suivi des dossiers et du courrier administratifs de la Province de Sidi Kacem, partagée entre agents et citoyens.",
+      "Données sécurisées au niveau de la base avec PostgreSQL Row Level Security, accès par rôle et historique inviolable en ajout seul.",
+      "Suivi citoyen par code sans compte, avec suggestions de classification et résumés automatiques des dossiers.",
+    ],
+  },
   "12": {
     category: "IA / Génération augmentée par la recherche",
     bullets: [
@@ -341,10 +349,10 @@ export function getContent(lang: Lang) {
       "J'explore les outils DevOps et les applications intégrant l'IA",
     ],
     description:
-      "Développeur Full Stack basé à Rabat, au Maroc. Spécialisé en Next.js, Node.js et applications web évolutives. Des plateformes utilisées par plus de 5 000 utilisateurs.",
+      "Étudiant en ingénierie logicielle & cloud à Rabat, au Maroc, à la recherche d'un stage PFA en 2027. Full-stack (Next.js, Node.js, PostgreSQL), cloud et projets d'IA, dont des plateformes utilisées par plus de 5 000 utilisateurs.",
     stats: [
       { value: "5 000+", label: "étudiants et enseignants servis dans le réseau EMSI" },
-      { value: "12", label: "projets livrés" },
+      { value: "13", label: "projets livrés" },
       { value: "32", label: "certifications" },
     ],
     projects: projEn.map((p) => ({ ...p, ...projFr[p.n] })),
@@ -386,7 +394,7 @@ export function getContent(lang: Lang) {
         role: "Chef de projet",
         org: "TIPE (CPGE), projet technique",
         place: "Meknès / Rabat, Maroc",
-        dates: "2022 – 2024",
+        dates: "2022 – Aujourd'hui",
         bullets: [
           "Conception et réalisation d'un projet technique complet couvrant le traitement de données, les systèmes embarqués et l'architecture logicielle.",
           "Pilotage du développement du prototype, de la documentation technique et de l'analyse des performances, du concept au système fonctionnel.",
