@@ -7,6 +7,8 @@ import { RobotHead } from "@/components/RobotHead";
 import { getContent, getLang } from "@/lib/content";
 import { profile, seo } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { homeJsonLd } from "@/lib/jsonld";
 import CommandPalette from "@/components/CommandPalette";
 import { getPaletteItems } from "@/lib/palette";
 import "./globals.css";
@@ -22,17 +24,26 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = getContent(lang).description;
   return {
     metadataBase: new URL(siteUrl),
-    title: seo.title,
+    title: { default: seo.title, template: `%s | ${profile.name}` },
     description,
     keywords: seo.keywords,
-    authors: [{ name: profile.name }],
+    applicationName: `${profile.name} — Portfolio`,
+    authors: [{ name: profile.name, url: siteUrl }],
     creator: profile.name,
+    publisher: profile.name,
+    category: "technology",
+    alternates: { canonical: "/" },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+    // Add the token Google Search Console / Bing Webmaster give you, via Vercel env vars (optional).
+    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION, other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined },
     openGraph: {
       type: "website",
+      url: siteUrl,
       title: seo.title,
       description,
       siteName: profile.name,
       locale: lang === "fr" ? "fr_FR" : "en_US",
+      alternateLocale: lang === "fr" ? ["en_US"] : ["fr_FR"],
       images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${profile.name} — ${profile.role}` }],
     },
     twitter: { card: "summary_large_image", title: seo.title, description, images: ["/og.jpg"] },
@@ -72,6 +83,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
+        <JsonLd data={homeJsonLd(lang)} />
       </head>
       <body>
         <a href="#main" className="skip-link">{c.ui.skip}</a>

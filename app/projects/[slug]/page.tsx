@@ -4,6 +4,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { cases } from "@/lib/cases";
 import { getContent, getLang } from "@/lib/content";
 import { profile } from "@/lib/data";
+import { siteUrl } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { projectJsonLd } from "@/lib/jsonld";
 import LangToggle from "@/components/LangToggle";
 import { projectImage } from "@/lib/files";
 import { techName } from "@/lib/techNames";
@@ -18,10 +21,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = c.projects.find((x) => x.slug === slug);
   if (!p || p.private) return {};
   const intro = cases[p.n][c.lang].intro;
+  const img = projectImage(p.slug) || "/og.jpg";
   return {
-    title: `${p.title} | ${profile.name}`,
+    title: p.title,
     description: intro,
-    openGraph: { title: `${p.title} | ${profile.name}`, description: intro, type: "article" },
+    alternates: { canonical: `/projects/${p.slug}` },
+    openGraph: { title: `${p.title} | ${profile.name}`, description: intro, type: "article", url: `${siteUrl}/projects/${p.slug}`, authors: [profile.name], images: [{ url: img, alt: p.title }] },
+    twitter: { card: "summary_large_image", title: `${p.title} | ${profile.name}`, description: intro, images: [img] },
   };
 }
 
@@ -47,6 +53,7 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <main id="main" className="mx-auto max-w-[980px] px-5 pb-40 pt-6 md:px-10">
+      <JsonLd data={projectJsonLd(p, cs.intro, c.lang)} />
       <header className="flex items-center justify-between gap-3 py-3">
         <a href="/" className="flex items-center gap-2.5 rounded-lg font-mono text-sm font-semibold text-white outline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
           <span className="grid h-8 w-8 place-items-center rounded-md bg-accent font-display text-base leading-none text-bg">AF</span>
