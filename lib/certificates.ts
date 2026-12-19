@@ -38,7 +38,42 @@ const RAW: Raw[] = [
   { slug: "introduction-to-modern-ai", title: "Introduction to Modern AI", issuer: "Cisco Networking Academy", date: "2025-02-26" },
 ];
 
-export type CertFile = { slug: string; title: string; issuer: string; dateLabel: string; image: string; pdf: string };
+export type CertCat = "cloud" | "data" | "software" | "web" | "security" | "skills";
+export const CERT_CATS: CertCat[] = ["cloud", "data", "software", "web", "security", "skills"];
+
+const CAT: Record<string, CertCat> = {
+  "oci-architect-associate": "cloud", "aws-cloud-practitioner-essentials": "cloud", "oci-2025-foundations": "cloud",
+  "oci-2025-ai-foundations": "cloud", "aws-ai-practitioner-challenge": "cloud",
+  "oracle-database-administration-2019": "data", "oracle-data-platform-2025": "data", "nosql-systems-unam": "data",
+  "duke-introduction-to-machine-learning": "data", "data-science-essentials-python": "data", "introduction-to-modern-ai": "data",
+  "what-is-generative-ai": "data", "career-skills-data-analytics": "data", "python-web-data": "data",
+  "cs50x": "software", "introduction-to-software-development": "software", "software-engineering-design-project": "software",
+  "oop-in-cpp-epfl": "software", "python-essentials-1": "software", "python-essentials-2": "software",
+  "javascript-jquery-json": "web", "html-essentials": "web", "css-essentials": "web", "javascript-essentials-1": "web", "javascript-essentials-2": "web",
+  "ibm-cybersecurity-fundamentals": "security", "ethical-hacker": "security", "networking-basics": "security",
+  "emotional-intelligence": "skills", "career-preparation-workshop": "skills", "english-for-it-1": "skills", "english-for-it-2": "skills",
+};
+
+/** Shown first as large cards (in this order). */
+export const FEATURED = [
+  "oci-architect-associate",
+  "oracle-database-administration-2019",
+  "aws-cloud-practitioner-essentials",
+  "cs50x",
+  "aws-ai-practitioner-challenge",
+  "software-engineering-design-project",
+];
+
+const BRANDS: Record<string, string> = {
+  Oracle: "#C74634", AWS: "#FF9900", Harvard: "#A51C30", Cisco: "#049FD9",
+  IBM: "#1F70C1", Coursera: "#0056D2", LinkedIn: "#0A66C2", Udacity: "#02B3E4",
+};
+export function issuerBrand(issuer: string): { name: string; color: string } {
+  const key = Object.keys(BRANDS).find((k) => issuer.startsWith(k));
+  return { name: key ?? issuer, color: key ? BRANDS[key] : "#71717a" };
+}
+
+export type CertFile = { slug: string; title: string; issuer: string; dateLabel: string; image: string; pdf: string; cat: CertCat };
 
 export function getCertificateFiles(lang: Lang): CertFile[] {
   const loc = lang === "fr" ? "fr-FR" : "en-US";
@@ -46,6 +81,6 @@ export function getCertificateFiles(lang: Lang): CertFile[] {
     const [y, m, d] = c.date.split("-").map(Number);
     const dt = new Date(Date.UTC(y, m - 1, d || 1));
     const dateLabel = new Intl.DateTimeFormat(loc, d ? { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" } : { month: "long", year: "numeric", timeZone: "UTC" }).format(dt);
-    return { slug: c.slug, title: c.title, issuer: c.issuer, dateLabel, image: `/certificates/${c.slug}.webp`, pdf: `/certificates/${c.slug}.pdf` };
+    return { slug: c.slug, title: c.title, issuer: c.issuer, dateLabel, cat: CAT[c.slug] ?? "skills", image: `/certificates/${c.slug}.webp`, pdf: `/certificates/${c.slug}.pdf` };
   });
 }

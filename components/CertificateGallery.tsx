@@ -3,15 +3,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, Award, Download, ExternalLink, Search, X } from "lucide-react";
-import type { CertFile } from "@/lib/certificates";
+import { CERT_CATS, type CertFile } from "@/lib/certificates";
+import IssuerChip from "./IssuerChip";
 
 type Labels = {
   certAll: string; certTitle: string; certSearch: string; certOpen: string; certDownload: string;
   certClose: string; certBack: string; certPrev: string; certNext: string; certNone: string;
+  certCatCloud: string; certCatData: string; certCatSoftware: string; certCatWeb: string; certCatSecurity: string; certCatSkills: string;
 };
 
 /** "View all certificates" button + full-screen gallery (list on the left, the certificate on the right). */
-export default function CertificateGallery({ files, labels }: { files: CertFile[]; labels: Labels }) {
+export default function CertificateGallery({ files, labels, request }: { files: CertFile[]; labels: Labels; request?: { slug: string; n: number } }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [q, setQ] = useState("");
@@ -24,9 +26,27 @@ export default function CertificateGallery({ files, labels }: { files: CertFile[
 
   useEffect(() => setMounted(true), []);
 
+  // a featured card or topic chip asked to open the gallery on a given certificate
+  useEffect(() => {
+    if (!request) return;
+    setQ("");
+    setSlug(request.slug);
+    setLoaded(false);
+    setPane("view");
+    setOpen(true);
+  }, [request]);
+
+  const catName: Record<string, string> = {
+    cloud: labels.certCatCloud, data: labels.certCatData, software: labels.certCatSoftware,
+    web: labels.certCatWeb, security: labels.certCatSecurity, skills: labels.certCatSkills,
+  };
+
   const shown = useMemo(() => {
     const n = q.trim().toLowerCase();
-    return n ? files.filter((f) => `${f.title} ${f.issuer} ${f.dateLabel}`.toLowerCase().includes(n)) : files;
+    // grouped by topic (stable sort keeps the newest first inside each topic)
+    const sorted = [...files].sort((a, b) => CERT_CATS.indexOf(a.cat) - CERT_CATS.indexOf(b.cat));
+    return n ? sorted.filter((f) => `${f.title} ${f.issuer} ${f.dateLabel} ${catName[f.cat]}`.toLowerCase().includes(n)) : sorted;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [files, q]);
   const idx = shown.findIndex((f) => f.slug === slug);
   const current = idx >= 0 ? shown[idx] : shown[0];
@@ -136,8 +156,11 @@ export default function CertificateGallery({ files, labels }: { files: CertFile[
                     />
                   </label>
                   <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
-                    {shown.map((f) => (
+                    {shown.map((f, i) => (
                       <li key={f.slug}>
+                        {(i === 0 || shown[i - 1].cat !== f.cat) && (
+                          <p className="px-3 pb-1 pt-3 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-zinc-500">{catName[f.cat]}</p>
+                        )}
                         <button
                           type="button"
                           onClick={() => select(f.slug)}
@@ -145,8 +168,9 @@ export default function CertificateGallery({ files, labels }: { files: CertFile[
                           className="w-full rounded-xl border border-transparent px-3 py-2.5 text-left transition-colors hover:bg-white/5 active:bg-white/10 focus-visible:outline-2 focus-visible:outline-white aria-[current=true]:border-accent/60 aria-[current=true]:bg-accent/10"
                         >
                           <span className="block text-[0.9rem] font-medium leading-snug text-zinc-100">{f.title}</span>
-                          <span className="mt-1 block font-mono text-[0.65rem] uppercase tracking-wider text-zinc-400">
-                            {f.issuer} <span className="text-accent">· {f.dateLabel}</span>
+                          <span className="mt-1.5 flex flex-wrap items-center gap-2">
+                            <IssuerChip issuer={f.issuer} />
+                            <span className="font-mono text-[0.65rem] uppercase tracking-wider text-accent">{f.dateLabel}</span>
                           </span>
                         </button>
                       </li>

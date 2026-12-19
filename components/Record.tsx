@@ -1,10 +1,10 @@
-import { Award, ArrowUpRight } from "lucide-react";
-import { getCertificateFiles } from "@/lib/certificates";
-import CertificateGallery from "./CertificateGallery";
+import { ArrowUpRight } from "lucide-react";
+import { FEATURED, getCertificateFiles } from "@/lib/certificates";
+import CertificateShowcase from "./CertificateShowcase";
 import type { Content } from "@/lib/content";
 
 export default function Record({ c }: { c: Content }) {
-  const { certs: certifications, education, experience } = c;
+  const { education, experience } = c;
   return (
     <section id="record" className="relative mx-auto max-w-[1280px] px-5 py-24 md:px-10 md:py-32">
       <p data-build="type" className="label">{c.ui.recordLabel}</p>
@@ -105,28 +105,7 @@ export default function Record({ c }: { c: Content }) {
         <div>
           <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{c.ui.certifications}</h3>
           <div data-build="pop" data-label="card" className="card mt-6 overflow-hidden">
-            <div className="flex items-center gap-4 border-b border-white/5 p-6">
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent text-bg">
-                <Award size={24} aria-hidden />
-              </span>
-              <div>
-                <div className="font-display text-5xl leading-none text-white">{getCertificateFiles(c.lang).length}</div>
-                <div className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-zinc-400">{c.ui.certLabel}</div>
-              </div>
-            </div>
-            <ul className="divide-y divide-white/5">
-              {certifications.map((c) => (
-                <li key={c.name} className="px-6 py-3.5">
-                  <p className="text-[0.92rem] font-medium leading-snug text-zinc-100">{c.name}</p>
-                  <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-wider text-zinc-500">
-                    {c.issuer} <span className="text-accent">· {c.date}</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <div className="border-t border-white/5 p-5">
-              <CertificateGallery files={getCertificateFiles(c.lang)} labels={c.ui} />
-            </div>
+            <CertificateShowcase files={getCertificateFiles(c.lang)} featured={FEATURED} labels={c.ui} />
           </div>
         </div>
       </div>
