@@ -9,10 +9,10 @@ import { getCertificateFiles } from "../lib/certificates";
 const root = path.join(__dirname, "..");
 const pub = (p: string) => path.join(root, "public", p);
 
-test("12 projects with unique slugs and a case study each (EN + FR)", () => {
-  assert.equal(projects.length, 12);
+test("13 projects with unique slugs and a case study each, except private ones (EN + FR)", () => {
+  assert.equal(projects.length, 13);
   assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length);
-  for (const p of projects) {
+  for (const p of projects.filter((x) => !x.private)) {
     const c = cases[p.n];
     assert.ok(c, `missing case for ${p.slug}`);
     for (const l of ["en", "fr"] as const) {

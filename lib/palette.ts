@@ -26,7 +26,7 @@ export function getPaletteItems(lang: Lang): PaletteItem[] {
     { id: "s-about", group: "sections", label: clean(u.aboutLabel), href: "/#about" },
     { id: "s-contact", group: "sections", label: clean(u.contactLabel), href: "/#contact" },
   ];
-  c.projects.forEach((p) => items.push({ id: `p-${p.slug}`, group: "projects", label: p.title, hint: u.workLabel ? clean(u.workLabel) : undefined, href: `/projects/${p.slug}` }));
+  c.projects.filter((p) => !p.private).forEach((p) => items.push({ id: `p-${p.slug}`, group: "projects", label: p.title, hint: u.workLabel ? clean(u.workLabel) : undefined, href: `/projects/${p.slug}` }));
   getCertificateFiles(lang).forEach((f) => items.push({ id: `c-${f.slug}`, group: "certs", label: f.title, hint: f.issuer, href: f.pdf, external: true }));
   items.push(
     { id: "a-lang", group: "actions", label: u.actLang, action: "lang" },

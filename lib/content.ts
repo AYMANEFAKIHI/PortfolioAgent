@@ -340,12 +340,12 @@ export function getContent(lang: Lang) {
   return {
     lang,
     ui: uiFr,
-    role: "Développeur Full Stack & Designer",
+    role: "Étudiant en ingénierie logicielle & cloud",
     city: "Rabat, Maroc",
     status: "Disponible pour des projets freelance et un stage PFA en 2027",
     bio: [
       "Développeur Full-Stack qui conçoit des écosystèmes web évolutifs, à la croisée de la performance et du design.",
-      "Je livre de vrais produits utilisés par plus de 5 000 étudiants et enseignants du réseau EMSI.",
+      "Je livre de vrais produits utilisés par plus de 5 000 étudiants de l'EMSI, touchés via les communautés du campus et sur WhatsApp.",
     ],
     currently: [
       "Étudiant ingénieur à l'EMSI Rabat",
@@ -355,7 +355,7 @@ export function getContent(lang: Lang) {
     description:
       "Étudiant en ingénierie logicielle & cloud à Rabat, au Maroc, à la recherche d'un stage PFA en 2027. Full-stack (Next.js, Node.js, PostgreSQL), cloud et projets d'IA, dont des plateformes utilisées par plus de 5 000 utilisateurs.",
     stats: [
-      { value: "5 000+", label: "étudiants et enseignants servis dans le réseau EMSI" },
+      { value: "5 000+", label: "étudiants touchés via les communautés du campus et WhatsApp" },
       { value: "13", label: "projets livrés" },
       { value: "32", label: "certifications" },
     ],
@@ -420,7 +420,7 @@ export function getContent(lang: Lang) {
     volunteering: [{ role: "Délégué général", org: "EMSI Rabat" }],
     certs: certifications.map((c, i) => ({ ...c, date: certDates[i] })),
     about: [
-      "Développeur Full-Stack spécialisé dans les écosystèmes web évolutifs. Je me concentre sur la croisée de la performance et du design : des applications modernes à l'œil, qui gèrent efficacement des données complexes. Je poursuis actuellement un cycle d'ingénieur à l'EMSI Rabat et j'ai livré des plateformes utilisées par plus de 5 000 étudiants et enseignants du réseau EMSI, d'un portail central qui agrège des données académiques en temps réel à un réseau social complet en stack MERN.",
+      "Développeur Full-Stack spécialisé dans les écosystèmes web évolutifs. Je me concentre sur la croisée de la performance et du design : des applications modernes à l'œil, qui gèrent efficacement des données complexes. Je poursuis actuellement un cycle d'ingénieur à l'EMSI Rabat et j'ai livré des plateformes touchant plus de 5 000 étudiants de l'EMSI via les communautés du campus et WhatsApp, d'un portail central qui agrège des données académiques en temps réel à un réseau social complet en stack MERN.",
       "Ma stack de prédilection est l'écosystème JavaScript (Next.js, Node.js) associé à une architecture cloud sur AWS. En dehors du code, j'explore les outils DevOps et je crée des applications intégrant l'IA.",
     ],
     principles: [

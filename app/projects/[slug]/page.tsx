@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const c = getContent(await getLang());
   const p = c.projects.find((x) => x.slug === slug);
-  if (!p) return {};
+  if (!p || p.private) return {};
   const intro = cases[p.n][c.lang].intro;
   return {
     title: `${p.title} | ${profile.name}`,
@@ -28,12 +28,14 @@ export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
   const c = getContent(await getLang());
   const i = c.projects.findIndex((x) => x.slug === slug);
-  if (i < 0) notFound();
+  if (i < 0 || c.projects[i].private) notFound();
   const p = c.projects[i];
   const cs = cases[p.n][c.lang];
   const shot = projectImage(p.slug);
-  const prev = c.projects[(i - 1 + c.projects.length) % c.projects.length];
-  const next = c.projects[(i + 1) % c.projects.length];
+  const open = c.projects.filter((x) => !x.private);
+  const oi = open.findIndex((x) => x.slug === slug);
+  const prev = open[(oi - 1 + open.length) % open.length];
+  const next = open[(oi + 1) % open.length];
 
   const section = (title: string, body: React.ReactNode, n: string) => (
     <section data-build="pop" data-label="section" className="card p-6 md:p-9">
@@ -59,7 +61,7 @@ export default async function ProjectPage({ params }: Params) {
         <ArrowLeft size={14} aria-hidden /> {c.ui.allProjects}
       </a>
 
-      <p data-build="type" className="label mt-10">{p.n} — {c.ui.caseStudy} · {p.category}</p>
+      <p data-build="type" className="label mt-10">{String(i + 1).padStart(2, "0")} — {c.ui.caseStudy} · {p.category}</p>
       <h1 data-build="wipe" data-label="h1" className="mt-4 w-fit font-display text-[clamp(3rem,9vw,7.5rem)] uppercase leading-[0.9] tracking-tight text-white">
         {p.title}
       </h1>

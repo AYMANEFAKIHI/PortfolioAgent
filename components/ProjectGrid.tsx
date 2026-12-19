@@ -54,17 +54,17 @@ export default function ProjectGrid({ projects, labels, images = {} }: { project
       </div>
 
       <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
+        {projects.map((p, idx) => (
           <li key={p.n} className="flex" hidden={!shown.has(p.n)}>
             <article data-build="pop" data-label="card" className="card flex w-full flex-col p-6">
-              {images[p.slug] && (
+              {images[p.slug] && !p.private && (
                 <a href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden className="-mx-2 -mt-2 mb-5 block overflow-hidden rounded-xl border border-white/10 bg-[#0b0b0d]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={images[p.slug]!} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]" />
                 </a>
               )}
               <div className="flex items-start justify-between gap-4">
-                <span className="font-display text-5xl leading-none text-zinc-500">{p.n}</span>
+                <span className="font-display text-5xl leading-none text-zinc-500">{String(idx + 1).padStart(2, "0")}</span>
                 <span className="max-w-[60%] pt-1 text-right font-mono text-[0.65rem] uppercase leading-snug tracking-[0.14em] text-accent">
                   {p.category}
                 </span>
@@ -87,9 +87,11 @@ export default function ProjectGrid({ projects, labels, images = {} }: { project
                 ))}
               </div>
               <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                <a href={`/projects/${p.slug}`} className="btn btn-ghost btn-sm" aria-label={`${p.title}: ${labels.caseStudy}`}>
-                  {labels.caseStudy} <ArrowUpRight size={14} aria-hidden />
-                </a>
+                {!p.private && (
+                  <a href={`/projects/${p.slug}`} className="btn btn-ghost btn-sm" aria-label={`${p.title}: ${labels.caseStudy}`}>
+                    {labels.caseStudy} <ArrowUpRight size={14} aria-hidden />
+                  </a>
+                )}
                 {p.live && (
                   <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm" aria-label={`${p.title}: ${labels.live}`}>
                     {labels.live} <ArrowUpRight size={14} aria-hidden />

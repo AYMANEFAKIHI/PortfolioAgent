@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Aymane Fakihi",
-  role: "Full Stack Developer & Designer",
+  role: "Software & Cloud Engineering Student",
   city: "Rabat, Morocco",
   status: "Available for freelance projects and a PFA internship in 2027",
   email: "faymane12@gmail.com",
@@ -15,7 +15,7 @@ export const profile = {
   resumePdfFr: "/aymane_fakihi_fr.pdf",
   bio: [
     "Full-Stack Developer building scalable web ecosystems at the intersection of performance and design.",
-    "I ship real products used by 5,000+ students and faculty across the EMSI network.",
+    "I ship real products used by 5,000+ students across EMSI, reached through campus and WhatsApp communities.",
   ],
 };
 
@@ -38,7 +38,7 @@ export const seo = {
 };
 
 export const stats = [
-  { value: "5,000+", label: "students and faculty served across the EMSI network" },
+  { value: "5,000+", label: "students reached through campus and WhatsApp communities" },
   { value: "13", label: "shipped projects" },
   { value: "32", label: "certifications" },
 ];
@@ -51,11 +51,12 @@ export type Project = {
   bullets: string[];
   tech: string[];
   maintenance?: boolean;
+  private?: boolean; // no public case study
   live: string | null;
   code: string | null;
 };
 
-export const projects: Project[] = [
+const projectsRaw: Project[] = [
   {
     n: "01",
     slug: "emsi-central-portal",
@@ -232,6 +233,24 @@ export const projects: Project[] = [
   },
 ];
 
+// Display order: strongest work first, every project stays visible.
+const order = [
+  "suivi-dossiers-sidi-kacem",
+  "emsi-central-portal",
+  "interniq",
+  "rag-track",
+  "emsi-connect",
+  "exambuilder",
+  "offline-chatbot-rule-editor",
+  "emsi-delegation-system",
+  "emsi-studyhub",
+  "webslide-generator",
+  "tipe-cpge",
+  "arduino-student-lab",
+  "solar-system-explorer",
+];
+export const projects: Project[] = order.map((s) => projectsRaw.find((p) => p.slug === s)!);
+
 export const skillGroups: { title: string; items: string[] }[] = [
   { title: "Frontend", items: ["JavaScript", "React", "Next.js", "TypeScript", "Tailwind CSS", "HTML5"] },
   { title: "Backend", items: ["Node.js", "Python", "Java", "C# / .NET", "ADO.NET", "Entity Framework", "MongoDB", "PostgreSQL", "REST APIs", "GraphQL"] },
@@ -317,7 +336,7 @@ export const languages = [
 export const volunteering = [{ role: "General Delegate", org: "EMSI Rabat" }];
 
 export const about = [
-  "Full-Stack Developer specializing in scalable web ecosystems. My focus is the intersection of performance and design: applications that look modern and handle complex data efficiently. I'm currently pursuing an Engineering degree at EMSI Rabat, and I've shipped platforms serving 5,000+ students and faculty across the EMSI network, from a central portal aggregating real-time academic data to a full MERN-stack social networking platform.",
+  "Full-Stack Developer specializing in scalable web ecosystems. My focus is the intersection of performance and design: applications that look modern and handle complex data efficiently. I'm currently pursuing an Engineering degree at EMSI Rabat, and I've shipped platforms reaching 5,000+ students across EMSI through campus and WhatsApp communities, from a central portal aggregating real-time academic data to a full MERN-stack social networking platform.",
   "My stack of choice is the JavaScript ecosystem (Next.js, Node.js) combined with cloud architecture on AWS. Outside of coding, I'm exploring DevOps tooling and building AI-integrated applications.",
 ];
 
