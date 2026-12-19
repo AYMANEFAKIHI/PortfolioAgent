@@ -6,6 +6,7 @@ import { getContent, getLang } from "@/lib/content";
 import { profile } from "@/lib/data";
 import LangToggle from "@/components/LangToggle";
 import { projectImage } from "@/lib/files";
+import { techName } from "@/lib/techNames";
 
 // NOTE: links use plain <a> (full page load) so the build animation restarts on every page.
 
@@ -110,7 +111,7 @@ export default async function ProjectPage({ params }: Params) {
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent">{c.ui.techUsed}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {p.tech.map((t) => (
-              <span key={t} className="chip !px-3.5 !py-2 !text-xs">{t}</span>
+              <span key={t} className="chip !px-3.5 !py-2 !text-xs">{techName(c.lang, t)}</span>
             ))}
           </div>
         </div>

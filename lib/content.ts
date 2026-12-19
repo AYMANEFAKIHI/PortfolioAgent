@@ -354,11 +354,11 @@ export function getContent(lang: Lang) {
   return {
     lang,
     ui: uiFr,
-    role: "Étudiant en ingénierie logicielle & cloud",
+    role: "Étudiant ingénieur logiciel & cloud",
     city: "Rabat, Maroc",
     status: "Disponible pour des projets freelance et un stage PFA en 2027",
     bio: [
-      "Étudiant en ingénierie logicielle & cloud qui conçoit des produits web, cloud et IA évolutifs, à la croisée de la performance et du design.",
+      "Je conçois des produits web, cloud et IA évolutifs, à la croisée de la performance et du design.",
       "Je livre de vrais produits utilisés par plus de 5 000 étudiants de l'EMSI, touchés via les communautés du campus et sur WhatsApp.",
     ],
     currently: [

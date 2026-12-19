@@ -67,7 +67,7 @@ export default function Hero({ c }: { c: Content }) {
               {shot ? (
                 <Image
                   src="/headshot.png"
-                  alt={`Portrait of ${profile.name}`}
+                  alt={`${c.lang === "fr" ? "Portrait de" : "Portrait of"} ${profile.name}`}
                   width={1000}
                   height={1000}
                   priority

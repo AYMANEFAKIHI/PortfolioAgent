@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
 import type { Project } from "@/lib/data";
+import { techName } from "@/lib/techNames";
 
 type Labels = { statusOnline: string; statusOffline: string; statusMaintenance: string; caseStudy: string; filterLabel: string; filterAll: string; filterAi: string; noMatch: string; live: string; code: string };
 
@@ -16,7 +17,7 @@ const FILTERS: { id: string; label?: string; test: (t: string[]) => boolean }[] 
   { id: "AI", test: (t) => t.some((x) => /AI$/.test(x)) },
 ];
 
-export default function ProjectGrid({ projects, labels, images = {} }: { projects: Project[]; labels: Labels; images?: Record<string, string | null> }) {
+export default function ProjectGrid({ projects, labels, images = {}, lang = "en" }: { projects: Project[]; labels: Labels; images?: Record<string, string | null>; lang?: string }) {
   const [active, setActive] = useState("all");
   const [status, setStatus] = useState<Record<string, boolean>>({});
   useEffect(() => {
@@ -83,7 +84,7 @@ export default function ProjectGrid({ projects, labels, images = {} }: { project
               </ul>
               <div className="mt-5 flex flex-wrap gap-1.5">
                 {p.tech.map((t) => (
-                  <span key={t} className="chip">{t}</span>
+                  <span key={t} className="chip">{techName(lang, t)}</span>
                 ))}
               </div>
               <div className="mt-auto flex flex-wrap gap-2 pt-6">

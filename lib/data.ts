@@ -14,7 +14,7 @@ export const profile = {
   resumePdf: "/aymane_fakihi.pdf",
   resumePdfFr: "/aymane_fakihi_fr.pdf",
   bio: [
-    "Software & Cloud Engineering student building scalable web, cloud and AI products at the intersection of performance and design.",
+    "I build scalable web, cloud and AI products at the intersection of performance and design.",
     "I ship real products used by 5,000+ students across EMSI, reached through campus and WhatsApp communities.",
   ],
 };

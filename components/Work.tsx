@@ -27,6 +27,7 @@ export default function Work({ c }: { c: Content }) {
       <ProjectGrid
         projects={c.projects}
         labels={c.ui}
+        lang={c.lang}
         images={Object.fromEntries(c.projects.map((p) => [p.slug, projectImage(p.slug)]))}
       />
     </section>

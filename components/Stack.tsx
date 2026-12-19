@@ -10,7 +10,7 @@ export default function Stack({ c }: { c: Content }) {
           {c.ui.stackTitle}
         </h2>
       </div>
-      <div data-build="wipe" data-label="marquee" className="marquee mt-12" aria-label="Tools and technologies">
+      <div data-build="wipe" data-label="marquee" className="marquee mt-12" aria-label={c.lang === "fr" ? "Outils et technologies" : "Tools and technologies"}>
         <div className="marquee-track">
           <div className="marquee-group">
             {marqueeTools.map((t) => (
