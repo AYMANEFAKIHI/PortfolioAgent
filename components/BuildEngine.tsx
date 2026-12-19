@@ -120,6 +120,21 @@ export default function BuildEngine() {
     };
   }, [st.tour]);
 
+  // Phones: keep the dock out of the hero until the visitor scrolls past it.
+  useEffect(() => {
+    const root = document.documentElement;
+    const check = () => {
+      if (window.scrollY > window.innerHeight * 0.6) root.setAttribute("data-past-hero", "");
+      else root.removeAttribute("data-past-hero");
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", check);
+      root.removeAttribute("data-past-hero");
+    };
+  }, []);
+
   // Konami code: ↑ ↑ ↓ ↓ ← → ← → B A
   useEffect(() => {
     const seq = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
