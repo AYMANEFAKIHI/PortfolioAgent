@@ -434,14 +434,14 @@ export function getContent(lang: Lang) {
     volunteering: [{ role: "Délégué général", org: "EMSI Rabat" }],
     certs: certifications.map((c, i) => ({ ...c, date: certDates[i] })),
     about: [
-      "Développeur Full-Stack spécialisé dans les écosystèmes web évolutifs. Je me concentre sur la croisée de la performance et du design : des applications modernes à l'œil, qui gèrent efficacement des données complexes. Je poursuis actuellement un cycle d'ingénieur à l'EMSI Rabat et j'ai livré des plateformes touchant plus de 5 000 étudiants de l'EMSI via les communautés du campus et WhatsApp, d'un portail central qui agrège des données académiques en temps réel à un réseau social complet en stack MERN.",
-      "Ma stack de prédilection est l'écosystème JavaScript (Next.js, Node.js) associé à une architecture cloud sur AWS. En dehors du code, j'explore les outils DevOps et je crée des applications intégrant l'IA.",
+      "Je suis étudiant en 4e année d'ingénierie logicielle & cloud à l'EMSI Rabat et je conçois des produits full-stack où performance et design se rejoignent. Mon PFA 2026 a livré une plateforme bilingue de suivi administratif pour la Province de Sidi Kacem, sécurisée au niveau de la base de données grâce au Row Level Security de PostgreSQL. Mes projets précédents ont touché plus de 5 000 étudiants de l'EMSI via les communautés du campus et WhatsApp, d'un portail académique central à un réseau social en stack MERN.",
+      "Ma stack de base est Next.js, Node.js et PostgreSQL, appuyée par des certifications Oracle Cloud Infrastructure et AWS. Je développe aussi des applications intégrant l'IA, comme des assistants RAG (génération augmentée par la recherche), et je renforce mes compétences DevOps. Je recherche un stage PFA en 2027.",
     ],
     principles: [
-      "La performance et le design vont de pair.",
-      "Créer de vrais produits pour de vrais utilisateurs.",
-      "Rendre les applications riches en données efficaces et évolutives.",
-      "Toujours apprendre : cloud, DevOps et outils d'IA.",
+      "La performance et le design forment une seule exigence, pas un compromis.",
+      "Concevoir pour de vrais utilisateurs et de vraies contraintes.",
+      "Sécuriser et structurer les données dès le départ : contrôle d'accès, intégrité et passage à l'échelle.",
+      "Toujours apprendre : cloud, DevOps et IA appliquée.",
     ],
     services: [
       "Développement web Full Stack",

@@ -336,15 +336,15 @@ export const languages = [
 export const volunteering = [{ role: "General Delegate", org: "EMSI Rabat" }];
 
 export const about = [
-  "Full-Stack Developer specializing in scalable web ecosystems. My focus is the intersection of performance and design: applications that look modern and handle complex data efficiently. I'm currently pursuing an Engineering degree at EMSI Rabat, and I've shipped platforms reaching 5,000+ students across EMSI through campus and WhatsApp communities, from a central portal aggregating real-time academic data to a full MERN-stack social networking platform.",
-  "My stack of choice is the JavaScript ecosystem (Next.js, Node.js) combined with cloud architecture on AWS. Outside of coding, I'm exploring DevOps tooling and building AI-integrated applications.",
+  "I'm a fourth-year Software & Cloud Engineering student at EMSI Rabat, building full-stack products where performance and design meet. My 2026 PFA delivered a bilingual administrative-tracking platform for the Province of Sidi Kacem, secured at database level with PostgreSQL Row Level Security. Earlier work reached 5,000+ students across EMSI through campus and WhatsApp communities, from a central academic portal to a MERN-stack social network.",
+  "My core stack is Next.js, Node.js and PostgreSQL, backed by Oracle Cloud Infrastructure and AWS certifications. I also build AI-integrated applications, such as retrieval-augmented (RAG) assistants, and I'm developing my DevOps skills. I'm looking for a PFA internship in 2027.",
 ];
 
 export const principles = [
-  "Performance and design go together.",
-  "Build real products for real users.",
-  "Make data-heavy apps efficient and scalable.",
-  "Keep learning: cloud, DevOps and AI tooling.",
+  "Performance and design are one requirement, not a trade-off.",
+  "Build for real users and real constraints.",
+  "Secure and structure data from the start: access control, integrity and scale.",
+  "Keep learning across cloud, DevOps and applied AI.",
 ];
 
 export const services = [
