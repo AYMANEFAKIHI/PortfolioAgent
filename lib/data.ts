@@ -7,7 +7,7 @@ export const profile = {
   status: "Available for freelance projects and a PFA internship in 2027",
   email: "faymane12@gmail.com",
   github: "https://github.com/AYMANEFAKIHI",
-  linkedin: "https://www.linkedin.com/in/aymane-fakihi-9a3435335/",
+  linkedin: "https://www.linkedin.com/in/aymane-fakihi/",
   instagram: null as string | null, // (none provided) -> hidden
   // Optional: set NEXT_PUBLIC_BOOKING_URL (Calendly, Cal.com…) to show a "Book a call" button. Unset -> hidden.
   booking: (process.env.NEXT_PUBLIC_BOOKING_URL || null) as string | null,
