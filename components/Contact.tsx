@@ -1,12 +1,15 @@
 import { ArrowUpRight, CalendarDays, Download, Github, Linkedin, Mail } from "lucide-react";
 import type { Content } from "@/lib/content";
 import { profile } from "@/lib/data";
-import { hasResumePdf, hasResumePreview } from "@/lib/files";
+import { hasResumePdf, hasResumePreview, hasResumePdfFr, hasResumePreviewFr } from "@/lib/files";
 import ResumeViewer from "./ResumeViewer";
 import ContactForm from "./ContactForm";
 
 export default function Contact({ c }: { c: Content }) {
-  const pdf = hasResumePdf();
+  const useFr = c.lang === "fr" && hasResumePdfFr();
+  const pdf = useFr || hasResumePdf();
+  const resumePdf = useFr ? profile.resumePdfFr : profile.resumePdf;
+  const resumeImg = c.lang === "fr" && hasResumePreviewFr() ? "/resume-preview-fr.webp" : "/resume-preview.webp";
   const links = [
     { label: c.ui.email, value: profile.email, href: `mailto:${profile.email}`, icon: <Mail size={20} aria-hidden />, external: false },
     { label: "GitHub", value: "AYMANEFAKIHI", href: profile.github, icon: <Github size={20} aria-hidden />, external: true },
@@ -39,10 +42,10 @@ export default function Contact({ c }: { c: Content }) {
             </a>
           )}
           {pdf && hasResumePreview() && (
-            <ResumeViewer label={c.ui.viewResume} title={c.ui.resumeTitle} close={c.ui.certClose} download={c.ui.certDownload} pdf={profile.resumePdf} image="/resume-preview.webp" name={profile.name} />
+            <ResumeViewer label={c.ui.viewResume} title={c.ui.resumeTitle} close={c.ui.certClose} download={c.ui.certDownload} pdf={resumePdf} image={resumeImg} name={profile.name} />
           )}
           {pdf && (
-            <a href={profile.resumePdf} download className="btn btn-ghost">
+            <a href={resumePdf} download className="btn btn-ghost">
               <Download size={16} aria-hidden /> {c.ui.resume}
             </a>
           )}

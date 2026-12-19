@@ -28,7 +28,7 @@ The language switch (EN / FR) is in the top bar. Hovering near an idle robot cur
 
 ## Content
 
-All text lives in `lib/data.ts` (taken from resume.md). Replace `public/headshot.png` and `public/aymane_fakihi.pdf` to update the photo / resume.
+All text lives in `lib/data.ts` (taken from resume.md). Replace `public/headshot.png`, `public/aymane_fakihi.pdf` (EN) and `public/aymane_fakihi_fr.pdf` (FR, shown when the site is in French) to update the photo / resume.
 If either file is missing, the hero shows a silhouette / the download button is hidden.
 
 ## Contact form

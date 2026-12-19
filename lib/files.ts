@@ -18,3 +18,7 @@ export function projectImage(slug: string): string | null {
 
 /** Redacted preview image of the resume (no phone number) used by the in-page viewer. */
 export const hasResumePreview = () => pub("resume-preview.webp");
+
+/** French resume (public/aymane_fakihi_fr.pdf + resume-preview-fr.webp): shown when the site language is French, else falls back to the English files. */
+export const hasResumePdfFr = () => pub("aymane_fakihi_fr.pdf");
+export const hasResumePreviewFr = () => pub("resume-preview-fr.webp");

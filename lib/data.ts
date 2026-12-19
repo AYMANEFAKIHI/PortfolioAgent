@@ -12,6 +12,7 @@ export const profile = {
   // Optional: set NEXT_PUBLIC_BOOKING_URL (Calendly, Cal.com…) to show a "Book a call" button. Unset -> hidden.
   booking: (process.env.NEXT_PUBLIC_BOOKING_URL || null) as string | null,
   resumePdf: "/aymane_fakihi.pdf",
+  resumePdfFr: "/aymane_fakihi_fr.pdf",
   bio: [
     "Full-Stack Developer building scalable web ecosystems at the intersection of performance and design.",
     "I ship real products used by 5,000+ students and faculty across the EMSI network.",

@@ -1,7 +1,7 @@
 import { getContent, type Lang } from "./content";
 import { getCertificateFiles } from "./certificates";
 import { profile } from "./data";
-import { hasResumePdf } from "./files";
+import { hasResumePdf, hasResumePdfFr } from "./files";
 
 export type PaletteItem = {
   id: string;
@@ -36,6 +36,6 @@ export function getPaletteItems(lang: Lang): PaletteItem[] {
     { id: "a-github", group: "actions", label: u.actGithub, href: profile.github, external: true },
     { id: "a-linkedin", group: "actions", label: u.actLinkedin, href: profile.linkedin, external: true }
   );
-  if (hasResumePdf()) items.push({ id: "a-resume", group: "actions", label: u.actResume, href: profile.resumePdf, external: true });
+  if (hasResumePdf()) items.push({ id: "a-resume", group: "actions", label: u.actResume, href: lang === "fr" && hasResumePdfFr() ? profile.resumePdfFr : profile.resumePdf, external: true });
   return items;
 }
