@@ -46,11 +46,13 @@ export const viewport: Viewport = {
 };
 
 // Runs before first paint: decides whether the cursors build the page, so nothing flashes.
+// Auto mode (no saved choice): the agents build the page once per session, on the home page, on desktop. Case studies, repeat visits and phones show the page straight away.
 // ?agents=on forces it (even with reduced motion), ?agents=off disables it, otherwise the saved choice / OS setting decides.
 // Dot-portrait intro: once per browser session (skipped on tour/agent reloads and with reduced motion). ?intro=on forces it, ?intro=off disables it.
 const headScript = `(function(){try{var d=document.documentElement,m=/[?&]agents=(on|off)/.exec(location.search),ls=null;try{ls=localStorage.getItem('agents')}catch(e){}
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var on=m?m[1]==='on':(ls?ls==='on':!rm);
+if(on&&!m&&!ls){var bt=null,tr=null;try{bt=sessionStorage.getItem('built');tr=sessionStorage.getItem('tour')}catch(e){}var small=window.matchMedia&&matchMedia('(max-width: 640px)').matches;if(!tr&&(location.pathname!=='/'||bt||small)){on=false}else if(!tr){try{sessionStorage.setItem('built','1')}catch(e){}}}
 if(on){d.classList.add('build-mode');setTimeout(function(){if(!window.__af){d.classList.remove('build-mode')}},9000)}
 d.setAttribute('data-agents',on?'on':'off');
 var mi=/[?&]intro=(on|off)/.exec(location.search),seen=null,tour=null;try{seen=sessionStorage.getItem('intro');tour=sessionStorage.getItem('tour')}catch(e){}

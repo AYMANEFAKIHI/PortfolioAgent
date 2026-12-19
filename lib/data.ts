@@ -50,6 +50,7 @@ export type Project = {
   category: string;
   bullets: string[];
   tech: string[];
+  maintenance?: boolean;
   live: string | null;
   code: string | null;
 };
@@ -162,6 +163,7 @@ export const projects: Project[] = [
   {
     n: "09",
     slug: "exambuilder",
+    maintenance: true, // live site is down for maintenance: show "Under maintenance" instead of "Unreachable"
     title: "ExamBuilder",
     category: "AI-Powered EdTech",
     bullets: [

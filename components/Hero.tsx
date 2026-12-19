@@ -1,13 +1,15 @@
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import type { Content } from "@/lib/content";
 import { profile } from "@/lib/data";
-import { hasHeadshot } from "@/lib/files";
+import { hasHeadshot, hasResumePdf, hasResumePdfFr } from "@/lib/files";
 import LangToggle from "./LangToggle";
 import HeroParallax from "./HeroParallax";
 
 export default function Hero({ c }: { c: Content }) {
   const shot = hasHeadshot();
+  const useFr = c.lang === "fr" && hasResumePdfFr();
+  const resumePdf = useFr ? profile.resumePdfFr : hasResumePdf() ? profile.resumePdf : null;
   const links: [string, string][] = [
     [c.ui.nav.work, "#work"],
     [c.ui.nav.stack, "#stack"],
@@ -42,7 +44,7 @@ export default function Hero({ c }: { c: Content }) {
 
       <div className="relative lg:min-h-svh">
         {/* stage: giant word, red glow, headshot */}
-        <div className="relative h-[112vw] max-h-[660px] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
+        <div className="relative h-[100vw] max-h-[620px] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
           <div className="par par-1 absolute inset-x-0 top-[12%] flex justify-center lg:top-[10svh]">
             <span
               data-build="wipe"
@@ -84,7 +86,7 @@ export default function Hero({ c }: { c: Content }) {
         </div>
 
         {/* content */}
-        <div className="relative z-10 -mt-14 px-5 pb-28 md:px-10 lg:absolute lg:inset-0 lg:mt-0 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-6 lg:pb-16 lg:pt-24">
+        <div className="relative z-10 -mt-16 px-5 pb-28 md:px-10 lg:absolute lg:inset-0 lg:mt-0 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-6 lg:pb-16 lg:pt-24">
           <div className="max-w-md">
             <p data-build="type" data-order="2" data-hero className="font-hand text-3xl text-zinc-200 md:text-4xl">
               {c.ui.hello}
@@ -102,6 +104,10 @@ export default function Hero({ c }: { c: Content }) {
             <p data-build="type" data-order="4" data-hero className="mt-4 font-mono text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-accent md:text-sm">
               {c.role}
             </p>
+            <p data-build="pop" data-order="4" data-hero data-label="badge" className="mt-3 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-wider text-zinc-100">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              {c.ui.seeking}
+            </p>
             <div className="mt-5 space-y-1 text-[0.95rem] leading-relaxed text-zinc-400">
               <p data-build="type" data-order="5" data-hero>{c.bio[0]}</p>
               <p data-build="type" data-order="6" data-hero>{c.bio[1]}</p>
@@ -110,6 +116,11 @@ export default function Hero({ c }: { c: Content }) {
               <a href="#work" data-build="pop" data-order="7" data-hero data-label="button" className="btn btn-primary">
                 {c.ui.viewWork} <ArrowDown size={16} aria-hidden />
               </a>
+              {resumePdf && (
+                <a href={resumePdf} download data-build="pop" data-order="7" data-hero data-label="button" className="btn btn-ghost">
+                  <Download size={16} aria-hidden /> {c.ui.resume}
+                </a>
+              )}
               <p data-build="type" data-order="8" data-hero className="based font-mono text-xs text-zinc-400">
                 {c.ui.basedIn} {c.city}
               </p>

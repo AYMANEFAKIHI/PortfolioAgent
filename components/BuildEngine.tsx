@@ -10,7 +10,7 @@ const TXT = {
     tPause: "Pause / resume (P)", tAgents: "Agents on / off (A)", tTour: "Auto-scroll tour (T). Esc or scrolling stops it.", tSound: "Sound on / off (S)", search: "Search", tSearch: "Search everything (Ctrl/⌘ K or /)",
     caps: {
       top: "Hero — Full Stack Developer & Designer",
-      work: "Work — 12 shipped projects",
+      work: "Work — 13 shipped projects",
       stack: "Stack — the tools I ship with",
       record: "Record — experience, certifications, education",
       about: "About — skills and principles",
@@ -22,7 +22,7 @@ const TXT = {
     tPause: "Pause / reprise (P)", tAgents: "Agents oui / non (A)", tTour: "Visite automatique (T). Échap ou le défilement l'arrête.", tSound: "Son oui / non (S)", search: "Recherche", tSearch: "Tout rechercher (Ctrl/⌘ K ou /)",
     caps: {
       top: "Accueil — Développeur Full Stack & Designer",
-      work: "Projets — 12 projets livrés",
+      work: "Projets — 13 projets livrés",
       stack: "Stack — les outils que j'utilise",
       record: "Parcours — expérience, certifications, formation",
       about: "À propos — compétences et principes",

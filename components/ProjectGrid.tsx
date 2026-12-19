@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
 import type { Project } from "@/lib/data";
 
-type Labels = { statusOnline: string; statusOffline: string; caseStudy: string; filterLabel: string; filterAll: string; filterAi: string; noMatch: string; live: string; code: string };
+type Labels = { statusOnline: string; statusOffline: string; statusMaintenance: string; caseStudy: string; filterLabel: string; filterAll: string; filterAi: string; noMatch: string; live: string; code: string };
 
 const FILTERS: { id: string; label?: string; test: (t: string[]) => boolean }[] = [
   { id: "all", test: () => true },
@@ -72,7 +72,7 @@ export default function ProjectGrid({ projects, labels, images = {} }: { project
               {status[p.slug] !== undefined && (
                 <p className="mt-4 inline-flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-wider text-zinc-400">
                   <span className={`h-2 w-2 rounded-full ${status[p.slug] ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.8)]" : "bg-zinc-600"}`} aria-hidden />
-                  {status[p.slug] ? labels.statusOnline : labels.statusOffline}
+                  {status[p.slug] ? labels.statusOnline : p.maintenance ? labels.statusMaintenance : labels.statusOffline}
                 </p>
               )}
               <h3 className="mt-3 font-display text-[1.9rem] uppercase leading-[1.02] tracking-tight text-white">{p.title}</h3>
