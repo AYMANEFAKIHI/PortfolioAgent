@@ -1,4 +1,4 @@
-import { Award } from "lucide-react";
+import { Award, ArrowUpRight } from "lucide-react";
 import { getCertificateFiles } from "@/lib/certificates";
 import CertificateGallery from "./CertificateGallery";
 import type { Content } from "@/lib/content";
@@ -40,6 +40,11 @@ export default function Record({ c }: { c: Content }) {
                         <li key={b}>{b}</li>
                       ))}
                     </ul>
+                    {e.link && (
+                      <a href={e.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent hover:underline">
+                        {c.ui.liveSite} <ArrowUpRight size={13} aria-hidden />
+                      </a>
+                    )}
                     {e.tech.length > 0 && (
                       <div className="mt-4 flex flex-wrap gap-1.5">
                         {e.tech.map((t) => (
@@ -68,6 +73,31 @@ export default function Record({ c }: { c: Content }) {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{c.ui.languages}</h3>
+              <div data-build="pop" data-label="card" className="card mt-6 divide-y divide-white/5">
+                {c.languages.map((l) => (
+                  <div key={l.name} className="flex items-baseline justify-between gap-3 px-5 py-3.5">
+                    <span className="text-[0.92rem] font-medium text-zinc-100">{l.name}</span>
+                    <span className="font-mono text-[0.68rem] uppercase tracking-wider text-accent">{l.level}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{c.ui.volunteering}</h3>
+              <div data-build="pop" data-label="card" className="card mt-6 px-5 py-4">
+                {c.volunteering.map((v) => (
+                  <div key={v.role}>
+                    <p className="font-display text-2xl uppercase leading-tight text-white">{v.role}</p>
+                    <p className="text-sm text-zinc-400">{v.org}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

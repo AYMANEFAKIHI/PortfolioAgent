@@ -4,7 +4,7 @@ export const profile = {
   name: "Aymane Fakihi",
   role: "Full Stack Developer & Designer",
   city: "Rabat, Morocco",
-  status: "Available for freelance projects and internship opportunities",
+  status: "Available for freelance projects and a PFA internship in 2027",
   email: "faymane12@gmail.com",
   github: "https://github.com/AYMANEFAKIHI",
   linkedin: "https://www.linkedin.com/in/aymane-fakihi-9a3435335/",
@@ -218,14 +218,30 @@ export const projects: Project[] = [
 
 export const skillGroups: { title: string; items: string[] }[] = [
   { title: "Frontend", items: ["JavaScript", "React", "Next.js", "TypeScript", "Tailwind CSS", "HTML5"] },
-  { title: "Backend", items: ["Node.js", "Python", "MongoDB", "PostgreSQL", "REST APIs", "GraphQL"] },
-  { title: "Databases", items: ["MySQL", "T-SQL (SQL Server)", "PL/SQL (Oracle)"] },
-  { title: "DevOps & Cloud", items: ["Git", "Docker", "AWS", "Firebase", "Vercel", "Linux"] },
+  { title: "Backend", items: ["Node.js", "Python", "Java", "C# / .NET", "ADO.NET", "Entity Framework", "MongoDB", "PostgreSQL", "REST APIs", "GraphQL"] },
+  { title: "Mobile", items: ["Android (Java)"] },
+  { title: "Databases", items: ["MySQL", "T-SQL (SQL Server)", "PL/SQL (Oracle)", "SQL*Plus", "NoSQL"] },
+  { title: "Systems", items: ["Unix / Linux administration", "Red Hat"] },
+  { title: "DevOps & Cloud", items: ["Git", "Docker", "AWS", "Firebase", "Vercel"] },
   { title: "Testing & Tools", items: ["Jest", "Cypress", "Figma", "Adobe XD", "Redis", "Socket.io"] },
-  { title: "AI tools", items: ["Google Gemini AI", "Groq AI"] },
+  { title: "AI tools", items: ["Google Gemini AI", "Groq AI", "RAG (Qdrant)"] },
 ];
 
 export const experience = [
+  {
+    role: "Developer (PFA)",
+    org: "Province de Sidi Kacem",
+    place: "Sidi Kacem, Morocco",
+    dates: "2026 · PFA Internship",
+    bullets: [
+      "Built a bilingual (French/Arabic) platform to track the administrative files and mail of the Province, for agents and citizens.",
+      "Secured the data at database level with PostgreSQL Row Level Security, role-based access and a tamper-proof, append-only history.",
+      "Added account-free tracking by code for citizens, with automatic classification suggestions and file summaries.",
+    ],
+    tech: ["PostgreSQL", "Row Level Security"],
+    highlight: null as string | null,
+    link: "https://suivi-dossiers-sidi-kacem.vercel.app/" as string | null,
+  },
   {
     role: "Web Developer",
     org: "Brief&Nous",
@@ -238,12 +254,13 @@ export const experience = [
     ],
     tech: ["React", "Next.js", "TailwindCSS", "Node.js", "PostgreSQL"],
     highlight: null as string | null,
+    link: null as string | null,
   },
   {
-    role: "Founder & Project Lead",
-    org: "TIPE, independent technical project",
+    role: "Project Lead",
+    org: "TIPE (CPGE), technical project",
     place: "Meknès / Rabat, Morocco",
-    dates: "2022 – Present",
+    dates: "2022 – 2024",
     bullets: [
       "Designed and built a complete technical project spanning data processing, embedded systems and software architecture.",
       "Led prototype development, technical documentation and performance analysis from concept to working system.",
@@ -251,6 +268,7 @@ export const experience = [
     ],
     tech: [],
     highlight: "+30%",
+    link: null as string | null,
   },
 ];
 
@@ -268,11 +286,19 @@ export const certifications = [
 ];
 
 export const education = [
-  { dates: "2024 – Present", note: "Expected graduation 2027", title: "EMSI Rabat", detail: "Engineering Student in Software Informatics" },
+  { dates: "2024 – Present", note: "Expected graduation 2027", title: "EMSI Rabat", detail: "Computer Engineering & Networks · 4th year" },
   { dates: "2023 – 2024", note: "", title: "First Preparatory Classes (CPGE)", detail: "MP (Mathematics-Physics)" },
   { dates: "2022 – 2023", note: "", title: "First Preparatory Classes (CPGE)", detail: "MPSI (Mathematics-Physics-Engineering Sciences)" },
   { dates: "2021 – 2022", note: "", title: "Almansour Edahbi High School", detail: "High School Diploma (Mathematics Science)" },
 ];
+
+export const languages = [
+  { name: "Arabic", level: "Native" },
+  { name: "French", level: "Fluent" },
+  { name: "English", level: "Intermediate" },
+];
+
+export const volunteering = [{ role: "General Delegate", org: "EMSI Rabat" }];
 
 export const about = [
   "Full-Stack Developer specializing in scalable web ecosystems. My focus is the intersection of performance and design: applications that look modern and handle complex data efficiently. I'm currently pursuing an Engineering degree at EMSI Rabat, and I've shipped platforms serving 5,000+ students and faculty across the EMSI network, from a central portal aggregating real-time academic data to a full MERN-stack social networking platform.",

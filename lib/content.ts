@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import {
-  about as aboutEn, certifications, education as eduEn, experience as expEn, principles as prinEn,
+  about as aboutEn, certifications, languages as langEn, volunteering as volEn, education as eduEn, experience as expEn, principles as prinEn,
   profile, projects as projEn, seo, services as servEn, skillGroups as skillsEn, stats as statsEn,
 } from "./data";
 
@@ -85,6 +85,9 @@ const uiEn = {
   certifications: "Certifications",
   certLabel: "certifications",
   efficiency: "project efficiency",
+  languages: "Languages",
+  volunteering: "Volunteering",
+  liveSite: "Live site",
   aboutLabel: "04 — About",
   aboutTitle: "About me",
   principles: "Principles",
@@ -177,6 +180,9 @@ const uiFr: typeof uiEn = {
   certifications: "Certifications",
   certLabel: "certifications",
   efficiency: "efficacité du projet",
+  languages: "Langues",
+  volunteering: "Bénévolat",
+  liveSite: "Voir le site",
   aboutLabel: "04 — À propos",
   aboutTitle: "À propos",
   principles: "Principes",
@@ -310,6 +316,8 @@ export function getContent(lang: Lang) {
       skillGroups: skillsEn,
       experience: expEn,
       education: eduEn,
+      languages: langEn,
+      volunteering: volEn,
       certs: certifications,
       about: aboutEn,
       principles: prinEn,
@@ -322,14 +330,14 @@ export function getContent(lang: Lang) {
     ui: uiFr,
     role: "Développeur Full Stack & Designer",
     city: "Rabat, Maroc",
-    status: "Disponible pour des projets freelance et des opportunités de stage",
+    status: "Disponible pour des projets freelance et un stage PFA en 2027",
     bio: [
       "Développeur Full-Stack qui conçoit des écosystèmes web évolutifs, à la croisée de la performance et du design.",
       "Je livre de vrais produits utilisés par plus de 5 000 étudiants et enseignants du réseau EMSI.",
     ],
     currently: [
       "Étudiant ingénieur à l'EMSI Rabat",
-      "Disponible pour des projets freelance et des opportunités de stage",
+      "Disponible pour des projets freelance et un stage PFA en 2027",
       "J'explore les outils DevOps et les applications intégrant l'IA",
     ],
     description:
@@ -343,14 +351,27 @@ export function getContent(lang: Lang) {
     skillGroups: [
       { ...skillsEn[0], title: "Frontend" },
       { ...skillsEn[1], title: "Backend" },
-      { ...skillsEn[2], title: "Bases de données" },
-      { ...skillsEn[3], title: "DevOps & Cloud" },
-      { ...skillsEn[4], title: "Tests & Outils" },
-      { ...skillsEn[5], title: "Outils d'IA" },
+      { ...skillsEn[2], title: "Mobile" },
+      { ...skillsEn[3], title: "Bases de données" },
+      { ...skillsEn[4], title: "Systèmes", items: ["Administration Unix / Linux", "Red Hat"] },
+      { ...skillsEn[5], title: "DevOps & Cloud" },
+      { ...skillsEn[6], title: "Tests & Outils" },
+      { ...skillsEn[7], title: "Outils d'IA" },
     ],
     experience: [
       {
         ...expEn[0],
+        role: "Développeur (PFA)",
+        place: "Sidi Kacem, Maroc",
+        dates: "2026 · Stage PFA",
+        bullets: [
+          "Développement d'une plateforme bilingue (français/arabe) de suivi des dossiers et du courrier administratifs de la Province, pour les agents et les citoyens.",
+          "Sécurisation des données au niveau de la base avec PostgreSQL Row Level Security, accès par rôle et historique inviolable en ajout seul.",
+          "Suivi citoyen par code sans compte, avec suggestions de classification et résumés automatiques des dossiers.",
+        ],
+      },
+      {
+        ...expEn[1],
         role: "Développeur Web",
         place: "Rabat, Maroc",
         dates: "Été 2025 · Stage",
@@ -361,11 +382,11 @@ export function getContent(lang: Lang) {
         ],
       },
       {
-        ...expEn[1],
-        role: "Fondateur & Chef de projet",
-        org: "TIPE, projet technique indépendant",
+        ...expEn[2],
+        role: "Chef de projet",
+        org: "TIPE (CPGE), projet technique",
         place: "Meknès / Rabat, Maroc",
-        dates: "2022 – Aujourd'hui",
+        dates: "2022 – 2024",
         bullets: [
           "Conception et réalisation d'un projet technique complet couvrant le traitement de données, les systèmes embarqués et l'architecture logicielle.",
           "Pilotage du développement du prototype, de la documentation technique et de l'analyse des performances, du concept au système fonctionnel.",
@@ -374,11 +395,17 @@ export function getContent(lang: Lang) {
       },
     ],
     education: [
-      { dates: "2024 – Aujourd'hui", note: "Diplôme prévu en 2027", title: "EMSI Rabat", detail: "Étudiant ingénieur en informatique logicielle" },
+      { dates: "2024 – Aujourd'hui", note: "Diplôme prévu en 2027", title: "EMSI Rabat", detail: "Ingénierie Informatique & Réseaux · 4e année" },
       { dates: "2023 – 2024", note: "", title: "Premières classes préparatoires (CPGE)", detail: "MP (Mathématiques-Physique)" },
       { dates: "2022 – 2023", note: "", title: "Premières classes préparatoires (CPGE)", detail: "MPSI (Mathématiques-Physique-Sciences de l'Ingénieur)" },
       { dates: "2021 – 2022", note: "", title: "Lycée Almansour Edahbi", detail: "Baccalauréat (Sciences Mathématiques)" },
     ],
+    languages: [
+      { name: "Arabe", level: "Langue maternelle" },
+      { name: "Français", level: "Courant" },
+      { name: "Anglais", level: "Intermédiaire" },
+    ],
+    volunteering: [{ role: "Délégué général", org: "EMSI Rabat" }],
     certs: certifications.map((c, i) => ({ ...c, date: certDates[i] })),
     about: [
       "Développeur Full-Stack spécialisé dans les écosystèmes web évolutifs. Je me concentre sur la croisée de la performance et du design : des applications modernes à l'œil, qui gèrent efficacement des données complexes. Je poursuis actuellement un cycle d'ingénieur à l'EMSI Rabat et j'ai livré des plateformes utilisées par plus de 5 000 étudiants et enseignants du réseau EMSI, d'un portail central qui agrège des données académiques en temps réel à un réseau social complet en stack MERN.",
