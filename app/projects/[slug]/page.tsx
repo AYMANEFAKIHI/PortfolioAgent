@@ -5,6 +5,7 @@ import { cases } from "@/lib/cases";
 import { getContent, getLang } from "@/lib/content";
 import { profile } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
+import { langUrl, pageAlternates } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { projectJsonLd } from "@/lib/jsonld";
 import LangToggle from "@/components/LangToggle";
@@ -25,8 +26,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: p.title,
     description: intro,
-    alternates: { canonical: `/projects/${p.slug}` },
-    openGraph: { title: `${p.title} | ${profile.name}`, description: intro, type: "article", url: `${siteUrl}/projects/${p.slug}`, authors: [profile.name], images: [{ url: img, alt: p.title }] },
+    alternates: pageAlternates(c.lang, `/projects/${p.slug}`),
+    openGraph: { title: `${p.title} | ${profile.name}`, description: intro, type: "article", url: `${siteUrl}${langUrl(c.lang, `/projects/${p.slug}`)}`, authors: [profile.name], images: [{ url: img, alt: p.title }] },
     twitter: { card: "summary_large_image", title: `${p.title} | ${profile.name}`, description: intro, images: [img] },
   };
 }
@@ -39,6 +40,8 @@ export default async function ProjectPage({ params }: Params) {
   const p = c.projects[i];
   const cs = cases[p.n][c.lang];
   const shot = projectImage(p.slug);
+  const px = c.lang === "fr" ? "/fr" : "";
+  const aboutLabel = c.lang === "fr" ? "À propos d'Aymane Fakihi" : "About Aymane Fakihi";
   const open = c.projects.filter((x) => !x.private);
   const oi = open.findIndex((x) => x.slug === slug);
   const prev = open[(oi - 1 + open.length) % open.length];
@@ -55,17 +58,17 @@ export default async function ProjectPage({ params }: Params) {
     <main id="main" className="mx-auto max-w-[980px] px-5 pb-40 pt-6 md:px-10">
       <JsonLd data={projectJsonLd(p, cs.intro, c.lang)} />
       <header className="flex items-center justify-between gap-3 py-3">
-        <a href="/" className="flex items-center gap-2.5 rounded-lg font-mono text-sm font-semibold text-white outline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
+        <a href={px || "/"} className="flex items-center gap-2.5 rounded-lg font-mono text-sm font-semibold text-white outline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
           <span className="grid h-8 w-8 place-items-center rounded-md bg-accent font-display text-base leading-none text-bg">AF</span>
           <span className="hidden sm:inline">{profile.name}</span>
         </a>
         <div className="flex items-center gap-2">
           <LangToggle />
-          <a href="/#contact" className="btn btn-primary btn-sm">{c.ui.nav.contact}</a>
+          <a href={`${px}/#contact`} className="btn btn-primary btn-sm">{c.ui.nav.contact}</a>
         </div>
       </header>
 
-      <a href="/#work" data-build="pop" data-label="back" className="btn btn-ghost btn-sm mt-10">
+      <a href={`${px}/#work`} data-build="pop" data-label="back" className="btn btn-ghost btn-sm mt-10">
         <ArrowLeft size={14} aria-hidden /> {c.ui.allProjects}
       </a>
 
@@ -74,6 +77,9 @@ export default async function ProjectPage({ params }: Params) {
         {p.title}
       </h1>
       <p data-build="type" className="mt-8 max-w-3xl text-lg leading-relaxed text-zinc-200">{cs.intro}</p>
+      <p data-build="type" className="mt-4 max-w-3xl text-sm text-zinc-500">
+        {c.lang === "fr" ? "Étude de cas par" : "Case study by"} <a href={`${px}/about`} className="text-zinc-300 underline decoration-zinc-600 underline-offset-4 hover:text-white" aria-label={aboutLabel}>{profile.name}</a>, {c.role}, EMSI Rabat.
+      </p>
 
       <div data-build="pop" data-label="links" className="mt-8 flex flex-wrap gap-3">
         {p.live && (
@@ -131,7 +137,7 @@ export default async function ProjectPage({ params }: Params) {
         ].map(({ x, label, Icon, right }) => (
           <a
             key={label}
-            href={`/projects/${x.slug}`}
+            href={`${px}/projects/${x.slug}`}
             data-build="pop"
             data-label="nav"
             className={`card group flex items-center gap-4 p-5 outline-offset-4 focus-visible:outline-2 focus-visible:outline-white active:scale-[0.99] ${right ? "flex-row-reverse text-right" : ""}`}

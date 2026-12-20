@@ -7,6 +7,7 @@ import { RobotHead } from "@/components/RobotHead";
 import { getContent, getLang } from "@/lib/content";
 import { profile, seo } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
+import { getPath, langUrl, pageAlternates } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { homeJsonLd } from "@/lib/jsonld";
 import CommandPalette from "@/components/CommandPalette";
@@ -22,9 +23,12 @@ const caveat = Caveat_Brush({ subsets: ["latin"], weight: "400", variable: "--fo
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   const description = getContent(lang).description;
+  const homeTitle = lang === "fr" ? "Aymane Fakihi | Étudiant en ingénierie logicielle & cloud, PFA 2027" : seo.title;
+  const path = await getPath();
+  const pageUrl = `${siteUrl}${langUrl(lang, path) === "/" ? "" : langUrl(lang, path)}`;
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: seo.title, template: `%s | ${profile.name}` },
+    title: { default: homeTitle, template: `%s | ${profile.name}` },
     description,
     keywords: seo.keywords,
     applicationName: `${profile.name} — Portfolio`,
@@ -32,21 +36,21 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: profile.name,
     publisher: profile.name,
     category: "technology",
-    alternates: { canonical: "/" },
+    alternates: pageAlternates(lang, path),
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
     // Add the token Google Search Console / Bing Webmaster give you, via Vercel env vars (optional).
     verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION, other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined },
     openGraph: {
       type: "website",
-      url: siteUrl,
-      title: seo.title,
+      url: pageUrl,
+      title: homeTitle,
       description,
       siteName: profile.name,
       locale: lang === "fr" ? "fr_FR" : "en_US",
       alternateLocale: lang === "fr" ? ["en_US"] : ["fr_FR"],
       images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${profile.name} — ${profile.role}` }],
     },
-    twitter: { card: "summary_large_image", title: seo.title, description, images: ["/og.jpg"] },
+    twitter: { card: "summary_large_image", title: homeTitle, description, images: ["/og.jpg"] },
   };
 }
 
@@ -63,7 +67,7 @@ export const viewport: Viewport = {
 const headScript = `(function(){try{var d=document.documentElement,m=/[?&]agents=(on|off)/.exec(location.search),ls=null;try{ls=localStorage.getItem('agents')}catch(e){}
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var on=m?m[1]==='on':(ls?ls==='on':!rm);
-if(on&&!m&&!ls){var bt=null,tr=null;try{bt=sessionStorage.getItem('built');tr=sessionStorage.getItem('tour')}catch(e){}var small=window.matchMedia&&matchMedia('(max-width: 640px)').matches;if(!tr&&(location.pathname!=='/'||bt||small)){on=false}else if(!tr){try{sessionStorage.setItem('built','1')}catch(e){}}}
+if(on&&!m&&!ls){var bt=null,tr=null;try{bt=sessionStorage.getItem('built');tr=sessionStorage.getItem('tour')}catch(e){}var small=window.matchMedia&&matchMedia('(max-width: 640px)').matches;if(!tr&&(!(location.pathname==='/'||location.pathname==='/fr'||location.pathname==='/fr/')||bt||small)){on=false}else if(!tr){try{sessionStorage.setItem('built','1')}catch(e){}}}
 if(on){d.classList.add('build-mode');setTimeout(function(){if(!window.__af){d.classList.remove('build-mode')}},9000)}
 d.setAttribute('data-agents',on?'on':'off');
 var mi=/[?&]intro=(on|off)/.exec(location.search),seen=null,tour=null;try{seen=sessionStorage.getItem('intro');tour=sessionStorage.getItem('tour')}catch(e){}

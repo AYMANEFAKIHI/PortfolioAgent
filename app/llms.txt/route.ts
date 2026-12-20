@@ -23,6 +23,8 @@ export function GET() {
     "",
     "## Links",
     `- Portfolio: ${siteUrl}`,
+    `- About: ${siteUrl}/about`,
+    `- Portfolio in French: ${siteUrl}/fr (About: ${siteUrl}/fr/about)`,
     `- LinkedIn: ${profile.linkedin}`,
     `- GitHub: ${profile.github}`,
     `- Resume (EN, PDF): ${siteUrl}${profile.resumePdf}`,

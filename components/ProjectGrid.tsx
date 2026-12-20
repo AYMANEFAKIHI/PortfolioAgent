@@ -59,7 +59,7 @@ export default function ProjectGrid({ projects, labels, images = {}, lang = "en"
           <li key={p.n} className="flex" hidden={!shown.has(p.n)}>
             <article data-build="pop" data-label="card" className="card flex w-full flex-col p-6">
               {images[p.slug] && !p.private && (
-                <a href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden className="-mx-2 -mt-2 mb-5 block overflow-hidden rounded-xl border border-white/10 bg-[#0b0b0d]">
+                <a href={`${lang === "fr" ? "/fr" : ""}/projects/${p.slug}`} tabIndex={-1} aria-hidden className="-mx-2 -mt-2 mb-5 block overflow-hidden rounded-xl border border-white/10 bg-[#0b0b0d]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={images[p.slug]!} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]" />
                 </a>
@@ -89,7 +89,7 @@ export default function ProjectGrid({ projects, labels, images = {}, lang = "en"
               </div>
               <div className="mt-auto flex flex-wrap gap-2 pt-6">
                 {!p.private && (
-                  <a href={`/projects/${p.slug}`} className="btn btn-ghost btn-sm" aria-label={`${p.title}: ${labels.caseStudy}`}>
+                  <a href={`${lang === "fr" ? "/fr" : ""}/projects/${p.slug}`} className="btn btn-ghost btn-sm" aria-label={`${p.title}: ${labels.caseStudy}`}>
                     {labels.caseStudy} <ArrowUpRight size={14} aria-hidden />
                   </a>
                 )}

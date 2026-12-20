@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import {
   about as aboutEn, certifications, languages as langEn, volunteering as volEn, education as eduEn, experience as expEn, principles as prinEn,
   profile, projects as projEn, seo, services as servEn, skillGroups as skillsEn, stats as statsEn,
@@ -8,6 +8,8 @@ export type Lang = "en" | "fr";
 
 export async function getLang(): Promise<Lang> {
   try {
+    // "/fr/..." URLs are tagged by middleware.ts; otherwise the saved cookie decides.
+    if ((await headers()).get("x-lang") === "fr") return "fr";
     const c = await cookies();
     return c.get("lang")?.value === "fr" ? "fr" : "en";
   } catch {

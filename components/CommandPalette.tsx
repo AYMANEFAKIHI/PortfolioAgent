@@ -65,8 +65,11 @@ export default function CommandPalette({ items, labels, lang }: { items: Palette
     (it: PaletteItem) => {
       setOpen(false);
       if (it.action === "lang") {
-        document.cookie = `lang=${lang === "fr" ? "en" : "fr"}; path=/; max-age=31536000; samesite=lax`;
-        window.location.reload();
+        const next = lang === "fr" ? "en" : "fr";
+        document.cookie = `lang=${next}; path=/; max-age=31536000; samesite=lax`;
+        const p = window.location.pathname.replace(/^\/(en|fr)(?=\/|$)/, "") || "/";
+        const target = next === "fr" ? (p === "/" ? "/fr" : `/fr${p}`) : p;
+        window.location.assign(target + window.location.search + window.location.hash);
       } else if (it.action === "tour") {
         try {
           sessionStorage.setItem("tour", "1");

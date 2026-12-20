@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** EN / FR switch. Stores the choice in a cookie and reloads so the server renders the right language. */
+/** EN / FR switch. Stores the choice in a cookie and opens the same page at its English (root) or French (/fr) URL. */
 export default function LangToggle() {
   const [lang, setLang] = useState<"en" | "fr">("en");
   useEffect(() => {
@@ -12,7 +12,10 @@ export default function LangToggle() {
   const pick = (l: "en" | "fr") => {
     if (l === lang) return;
     document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax`;
-    window.location.reload();
+    // English lives at the root, French under /fr: go to the same page in the other language.
+    const p = window.location.pathname.replace(/^\/(en|fr)(?=\/|$)/, "") || "/";
+    const target = l === "fr" ? (p === "/" ? "/fr" : `/fr${p}`) : p;
+    window.location.assign(target + window.location.search + window.location.hash);
   };
 
   return (

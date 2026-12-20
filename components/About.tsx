@@ -16,6 +16,11 @@ export default async function About({ c }: { c: Content }) {
             {about.map((p) => (
               <p key={p.slice(0, 24)} data-build="type">{p}</p>
             ))}
+            <p>
+              <a href={c.lang === "fr" ? "/fr/about" : "/about"} className="font-mono text-sm text-accent underline-offset-4 hover:underline">
+                {c.lang === "fr" ? "En savoir plus sur moi →" : "More about me →"}
+              </a>
+            </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {skillGroups.map((g) => (
