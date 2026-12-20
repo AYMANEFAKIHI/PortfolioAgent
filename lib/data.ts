@@ -328,7 +328,7 @@ export const certifications = [
 ];
 
 export const education = [
-  { dates: "2024 – Present", note: "Expected graduation 2027", title: "EMSI Rabat", detail: "Computer Engineering & Networks · 4th year" },
+  { dates: "2024 – Present", note: "Expected graduation 2028", title: "EMSI Rabat", detail: "Computer Engineering & Networks · 4th year" },
   { dates: "2023 – 2024", note: "", title: "First Preparatory Classes (CPGE)", detail: "MP (Mathematics-Physics)" },
   { dates: "2022 – 2023", note: "", title: "First Preparatory Classes (CPGE)", detail: "MPSI (Mathematics-Physics-Engineering Sciences)" },
   { dates: "2021 – 2022", note: "", title: "Almansour Edahbi High School", detail: "High School Diploma (Mathematics Science)" },

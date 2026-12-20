@@ -423,7 +423,7 @@ export function getContent(lang: Lang) {
       },
     ],
     education: [
-      { dates: "2024 – Aujourd'hui", note: "Diplôme prévu en 2027", title: "EMSI Rabat", detail: "Ingénierie Informatique & Réseaux · 4e année" },
+      { dates: "2024 – Aujourd'hui", note: "Diplôme prévu en 2028", title: "EMSI Rabat", detail: "Ingénierie Informatique & Réseaux · 4e année" },
       { dates: "2023 – 2024", note: "", title: "Premières classes préparatoires (CPGE)", detail: "MP (Mathématiques-Physique)" },
       { dates: "2022 – 2023", note: "", title: "Premières classes préparatoires (CPGE)", detail: "MPSI (Mathématiques-Physique-Sciences de l'Ingénieur)" },
       { dates: "2021 – 2022", note: "", title: "Lycée Almansour Edahbi", detail: "Baccalauréat (Sciences Mathématiques)" },

@@ -82,8 +82,7 @@ export default async function AboutPage() {
   const home = px || "/";
   const url = `${siteUrl}${langUrl(lang, "/about")}`;
   const school = c.education[0];
-  // The TIPE preparatory-class project is left out of this page on purpose.
-  const experience = c.experience.filter((e) => !/TIPE/i.test(e.org));
+  const experience = c.experience;
   const facts: [string, string][] = [
     [t.location, c.city],
     [t.school, `${school.title}, ${school.detail}${school.note ? ` (${school.note})` : ""}`],

@@ -13,7 +13,7 @@ export function GET() {
     "",
     "## Who",
     `- Name: ${profile.name} (Aymane Fakihi)`,
-    `- Role: ${profile.role}, 4th-year engineering student at EMSI Rabat (Computer Engineering & Networks), expected graduation 2027`,
+    `- Role: ${profile.role}, 4th-year engineering student at EMSI Rabat (Computer Engineering & Networks), expected graduation 2028`,
     `- Location: ${profile.city}`,
     "- Status: seeking a PFA (end-of-year) internship in 2027; also open to freelance projects",
     "- Languages: Arabic (native), French (fluent), English (intermediate)",
