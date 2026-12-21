@@ -285,3 +285,8 @@ html.intro .intro-root, .intro-root--out {
   .dock { transition: opacity 0.2s ease, transform 0.2s ease; }
   html:not([data-past-hero]) .dock { opacity: 0; pointer-events: none; transform: translate(-50%, 12px); }
 }
+
+/* ───────── 404 water tank (components/lost) ───────── */
+/* once the tank is up it owns the screen: hide the intro, boot loader, dock and cursors */
+html:has(.lost-root:not(.invisible)) :is(.intro-root, .boot, .dock, .tour-caption, .af-layer) { display: none !important; }
+html:has(.lost-root:not(.invisible)), html:has(.lost-root:not(.invisible)) body { overflow: hidden; }
