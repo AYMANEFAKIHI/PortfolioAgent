@@ -384,6 +384,24 @@ export function createEngine(): Engine {
     return null;
   }
 
+  /* ───────── Jumps ───────── */
+  // Menu links, search and fast scrolling land on many hidden elements at once: show those right away.
+  let jumpUntil = 0;
+  let lastY = window.scrollY;
+  let baseY = lastY;
+  let baseT = 0;
+  function trackJump() {
+    const now = performance.now();
+    if (now - baseT > 400) {
+      baseT = now;
+      baseY = lastY;
+    }
+    lastY = window.scrollY;
+    if (Math.abs(lastY - baseY) < window.innerHeight * 0.8) return;
+    jumpUntil = now + 600;
+    queue.slice().forEach(instant);
+  }
+
   /* ───────── Observer ───────── */
   let io: IntersectionObserver | null = null;
   if (agentsOn) {
@@ -392,7 +410,9 @@ export function createEngine(): Engine {
         for (const en of entries) {
           const it = itemOf.get(en.target);
           if (!it || it.state !== "wait") continue;
-          if (en.isIntersecting) {
+          if (en.isIntersecting && performance.now() < jumpUntil) {
+            instant(it);
+          } else if (en.isIntersecting) {
             it.state = "queued";
             it.key = keyOf(it.el);
             queue.push(it);
@@ -487,6 +507,7 @@ export function createEngine(): Engine {
     }
   }
   const onScroll = () => {
+    trackJump();
     if (!sweepTimer) sweepTimer = window.setTimeout(sweep, 120);
   };
   if (agentsOn) window.addEventListener("scroll", onScroll, { passive: true });
@@ -591,6 +612,7 @@ export function createEngine(): Engine {
   function start() {
     if (destroyed || started) return;
     started = true;
+    if (window.scrollY > window.innerHeight * 0.5) jumpUntil = performance.now() + 600; // opened on a #section link
     if (io) for (const it of items) if (it.state === "wait") io.observe(it.el);
     ensureLoop();
     boot?.classList.add("boot--out");
