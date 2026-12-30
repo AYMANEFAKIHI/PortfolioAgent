@@ -78,13 +78,13 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
     en: {
       intro: "The Offline Chatbot & Rule Editor is a standalone application built to demonstrate mastery of client-side logic and state persistence.",
       problem: "To create a functional, customizable chatbot that operates entirely client-side, proving strong command over core JavaScript fundamentals, parsing, and data manipulation.",
-      solution: "A Vanilla JavaScript application where conversational rules are defined and managed within a JSON structure. A custom front-end editor lets users define new rule patterns and responses, stored locally (via localStorage or IndexedDB, enabling offline capability). The core technical challenge was developing efficient logic to parse user input against the dynamic rule set.",
+      solution: "A Vanilla JavaScript application where conversational rules are defined and managed within a JSON structure. A custom front-end editor lets users define new rule patterns and responses, stored locally (via localStorage, enabling offline capability). The core technical challenge was developing efficient logic to parse user input against the dynamic rule set.",
       results: "A clean, functional demonstration of fundamental JavaScript logic, JSON processing, and reliable client-side state management — skills essential for any modern front-end developer.",
     },
     fr: {
       intro: "Offline Chatbot & Rule Editor est une application autonome conçue pour démontrer la maîtrise de la logique côté client et de la persistance d'état.",
       problem: "Créer un chatbot fonctionnel et personnalisable qui tourne entièrement côté client, et prouver une bonne maîtrise des bases de JavaScript, de l'analyse de texte et de la manipulation de données.",
-      solution: "Une application JavaScript vanilla où les règles de conversation sont définies et gérées dans une structure JSON. Un éditeur front-end sur mesure permet de créer de nouveaux motifs de règles et de réponses, stockés localement (via localStorage ou IndexedDB, ce qui permet le mode hors ligne). Le principal défi technique : une logique efficace pour analyser la saisie de l'utilisateur par rapport à un ensemble de règles dynamique.",
+      solution: "Une application JavaScript vanilla où les règles de conversation sont définies et gérées dans une structure JSON. Un éditeur front-end sur mesure permet de créer de nouveaux motifs de règles et de réponses, stockés localement (via localStorage, ce qui permet le mode hors ligne). Le principal défi technique : une logique efficace pour analyser la saisie de l'utilisateur par rapport à un ensemble de règles dynamique.",
       results: "Une démonstration claire et fonctionnelle de la logique JavaScript fondamentale, du traitement JSON et d'une gestion d'état côté client fiable — des compétences essentielles pour tout développeur front-end moderne.",
     },
   },
