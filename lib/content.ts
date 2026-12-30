@@ -230,36 +230,36 @@ const projFr: Record<string, { category: string; bullets: string[] }> = {
   "01": {
     category: "Plateforme académique",
     bullets: [
-      "La passerelle numérique centrale de l'écosystème EMSI.",
-      "Regroupe actualités, emplois du temps et annonces institutionnelles pour des milliers d'étudiants.",
+      "Le point d'entrée central vers les outils EMSI créés par des étudiants.",
+      "Regroupe actualités, services et liens utiles pour les étudiants.",
     ],
   },
   "02": {
-    category: "Réseau social",
+    category: "Communauté étudiante",
     bullets: [
-      "Plateforme de réseautage social et professionnel qui met en relation étudiants actuels et alumni.",
-      "Messagerie en temps réel et gestion d'événements.",
+      "Espaces d'annonces où les étudiants EMSI échangent de campus ou de groupe et partagent des logements.",
+      "Recherche par ville et campus, publication d'une annonce et suppression des siennes.",
     ],
   },
   "03": {
-    category: "EMSI-Learning / LMS",
+    category: "Bibliothèque de cours",
     bullets: [
-      "Dépôt de ressources académiques pour accéder aux supports de cours et partager des notes.",
-      "Optimisée pour la performance pendant les périodes d'examens à fort trafic.",
+      "Supports de cours classés par filière, année et module.",
+      "Comprend une FAQ et un formulaire pour contribuer.",
     ],
   },
   "04": {
-    category: "Outil de gestion",
+    category: "Guide de représentation étudiante",
     bullets: [
-      "Outil administratif qui simplifie le travail des représentants étudiants (délégués).",
-      "Facilite le vote sécurisé et la collecte de retours.",
+      "Un guide du rôle de délégué de classe à l'EMSI.",
+      "Explique chaque étape, de la candidature à la lettre de nomination, avec un formulaire pour rejoindre le conseil.",
     ],
   },
   "05": {
     category: "Visualisation 3D & données",
     bullets: [
       "Application web interactive qui affiche un modèle à l'échelle du système solaire.",
-      "Illustre des concepts de physique complexes en JavaScript pur.",
+      "Réalisée uniquement avec des transformations 3D CSS, sans une ligne de JavaScript.",
     ],
   },
   "06": {
@@ -284,11 +284,11 @@ const projFr: Record<string, { category: string; bullets: string[] }> = {
     ],
   },
   "09": {
-    category: "EdTech propulsée par l'IA",
+    category: "EdTech propulsée par l'IA (PFA)",
     bullets: [
-      "Plateforme intelligente propulsée par Google Gemini AI, pensée pour les enseignants.",
-      "Génère en quelques secondes des examens professionnels et bien mis en forme.",
-      "Export PDF instantané.",
+      "Éditeur d'examens en glisser-déposer pour les enseignants, en français, anglais et arabe.",
+      "Assistant IA qui rédige des questions, relit un examen et propose son corrigé.",
+      "Export PDF et Word, liens de partage et versions enregistrées.",
     ],
   },
   "10": {
@@ -436,7 +436,7 @@ export function getContent(lang: Lang) {
     volunteering: [{ role: "Délégué général", org: "EMSI Rabat" }],
     certs: certifications.map((c, i) => ({ ...c, date: certDates[i] })),
     about: [
-      "Je suis étudiant en 4e année d'ingénierie logicielle & cloud à l'EMSI Rabat et je conçois des produits full-stack où performance et design se rejoignent. Mon PFA 2026 a livré une plateforme bilingue de suivi administratif pour la Province de Sidi Kacem, sécurisée au niveau de la base de données grâce au Row Level Security de PostgreSQL. Mes projets précédents ont touché plus de 5 000 étudiants de l'EMSI via les communautés du campus et WhatsApp, d'un portail académique central à un réseau social en stack MERN.",
+      "Je suis étudiant en 4e année d'ingénierie logicielle & cloud à l'EMSI Rabat et je conçois des produits full-stack où performance et design se rejoignent. Mon PFA 2026 a livré une plateforme bilingue de suivi administratif pour la Province de Sidi Kacem, sécurisée au niveau de la base de données grâce au Row Level Security de PostgreSQL. Mes projets précédents ont touché plus de 5 000 étudiants de l'EMSI via les communautés du campus et WhatsApp, d'un portail académique central à un site communautaire étudiant.",
       "Ma stack de base est Next.js, Node.js et PostgreSQL, appuyée par des certifications Oracle Cloud Infrastructure et AWS. Je développe aussi des applications intégrant l'IA, comme des assistants RAG (génération augmentée par la recherche), et je renforce mes compétences DevOps. Je recherche un stage PFA en 2027.",
     ],
     principles: [

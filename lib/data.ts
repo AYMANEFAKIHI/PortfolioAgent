@@ -70,10 +70,10 @@ const projectsRaw: Project[] = [
     title: "EMSI Central Portal",
     category: "Academic Platform",
     bullets: [
-      "The central digital gateway for the EMSI ecosystem.",
-      "Aggregates news, schedules and institutional announcements for thousands of students.",
+      "The central entry point to the student-built EMSI tools.",
+      "Brings news, services and useful links together for students.",
     ],
-    tech: ["Next.js", "Tailwind CSS", "REST API"],
+    tech: ["HTML5", "CSS3", "Vanilla JavaScript"],
     live: "https://aymanefakihi.github.io/info/",
     code: "https://github.com/AYMANEFAKIHI/info",
   },
@@ -81,12 +81,12 @@ const projectsRaw: Project[] = [
     n: "02",
     slug: "emsi-connect",
     title: "EMSI Connect",
-    category: "Social Networking",
+    category: "Student Community",
     bullets: [
-      "Social and professional networking platform connecting current students with alumni.",
-      "Features real-time messaging and event management.",
+      "Notice boards where EMSI students swap campus or group and share housing offers.",
+      "Search by city and campus, publish a listing and remove your own.",
     ],
-    tech: ["React", "Node.js", "Socket.io", "MongoDB"],
+    tech: ["HTML5", "Tailwind CSS", "Vanilla JavaScript", "Supabase"],
     live: "https://aymanefakihi.github.io/connect/",
     code: "https://github.com/AYMANEFAKIHI/connect",
   },
@@ -94,12 +94,12 @@ const projectsRaw: Project[] = [
     n: "03",
     slug: "emsi-studyhub",
     title: "EMSI StudyHub",
-    category: "EMSI-Learning / LMS",
+    category: "Course Resource Library",
     bullets: [
-      "Academic resource repository to access course materials and share notes.",
-      "Optimized for performance during high-traffic exam periods.",
+      "Course materials organised by programme, year and module.",
+      "Includes a FAQ and a form for students to contribute.",
     ],
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "AWS S3"],
+    tech: ["HTML5", "CSS3", "Vanilla JavaScript", "Google Drive"],
     live: "https://aymanefakihi.github.io/studyhub/",
     code: "https://github.com/AYMANEFAKIHI/studyhub",
   },
@@ -107,14 +107,14 @@ const projectsRaw: Project[] = [
     n: "04",
     slug: "emsi-delegation-system",
     title: "EMSI-Delegation System",
-    category: "Management Tool",
+    category: "Student Representation Guide",
     bullets: [
-      "Administrative tool streamlining the operations of student representatives (délégués).",
-      "Facilitates secure voting and feedback collection.",
+      "A guide to the role of class representative (délégué) at EMSI.",
+      "Explains each step, from candidacy to the nomination letter, with a form to join the council.",
     ],
-    tech: ["MERN Stack", "Redux", "JWT Auth"],
+    tech: ["HTML5", "CSS3", "Tailwind CSS"],
     live: "https://aymanefakihi.github.io/delgation/",
-    code: "https://github.com/aymanefakihi/delegation",
+    code: "https://github.com/AYMANEFAKIHI/delgation",
   },
   {
     n: "05",
@@ -123,9 +123,9 @@ const projectsRaw: Project[] = [
     category: "3D Visualisation & Data",
     bullets: [
       "Interactive web app rendering a scaled model of the solar system.",
-      "Demonstrates complex physics concepts using pure JavaScript.",
+      "Built with CSS 3D transforms only, without a line of JavaScript.",
     ],
-    tech: ["HTML5", "CSS3", "Vanilla JavaScript", "3D Library"],
+    tech: ["HTML5", "CSS3", "CSS 3D transforms"],
     live: "https://aymanefakihi.github.io/solar-system-explorar",
     code: "https://github.com/AYMANEFAKIHI/solar-system-explorar",
   },
@@ -153,7 +153,7 @@ const projectsRaw: Project[] = [
     ],
     tech: ["Next.js", "TypeScript", "HTML/CSS Generation", "Export Tooling"],
     live: "https://presentation-pied-nine.vercel.app/",
-    code: "https://github.com/AYMANEFAKIHI/presentation",
+    code: null, // (repository is private) -> hidden
   },
   {
     n: "08",
@@ -171,16 +171,15 @@ const projectsRaw: Project[] = [
   {
     n: "09",
     slug: "exambuilder",
-    maintenance: true, // live site is down for maintenance: show "Under maintenance" instead of "Unreachable"
     title: "ExamBuilder",
-    category: "AI-Powered EdTech",
+    category: "AI-Powered EdTech (PFA)",
     bullets: [
-      "Intelligent platform powered by Google Gemini AI for educators.",
-      "Generates professional, formatted exams in seconds.",
-      "Instant PDF export.",
+      "Drag-and-drop exam editor for teachers, in French, English and Arabic.",
+      "AI assistant that writes questions, reviews an exam and drafts its answer key.",
+      "PDF and Word export, share links and saved versions.",
     ],
-    tech: ["Next.js", "Google Gemini AI", "Tailwind CSS", "TypeScript", "PDF Generation"],
-    live: "https://exam-builder-frontend.vercel.app/",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express", "MySQL", "Groq AI"],
+    live: "https://exam-builder-orpin.vercel.app/",
     code: "https://github.com/AYMANEFAKIHI/Exam-Builder",
   },
   {
@@ -195,7 +194,7 @@ const projectsRaw: Project[] = [
     ],
     tech: ["React", "Vite", "Tailwind", "Supabase", "Groq AI", "Node.js"],
     live: "https://resume-cyan-pi.vercel.app/",
-    code: "https://github.com/AYMANEFAKIHI/resume",
+    code: null, // (repository is private) -> hidden
   },
   {
     n: "11",
@@ -343,7 +342,7 @@ export const languages = [
 export const volunteering = [{ role: "General Delegate", org: "EMSI Rabat" }];
 
 export const about = [
-  "I'm a fourth-year Software & Cloud Engineering student at EMSI Rabat, building full-stack products where performance and design meet. My 2026 PFA delivered a bilingual administrative-tracking platform for the Province of Sidi Kacem, secured at database level with PostgreSQL Row Level Security. Earlier work reached 5,000+ students across EMSI through campus and WhatsApp communities, from a central academic portal to a MERN-stack social network.",
+  "I'm a fourth-year Software & Cloud Engineering student at EMSI Rabat, building full-stack products where performance and design meet. My 2026 PFA delivered a bilingual administrative-tracking platform for the Province of Sidi Kacem, secured at database level with PostgreSQL Row Level Security. Earlier work reached 5,000+ students across EMSI through campus and WhatsApp communities, from a central academic portal to a student community site.",
   "My core stack is Next.js, Node.js and PostgreSQL, backed by Oracle Cloud Infrastructure and AWS certifications. I also build AI-integrated applications, such as retrieval-augmented (RAG) assistants, and I'm developing my DevOps skills. I'm looking for a PFA internship in 2027.",
 ];
 
