@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { cases } from "@/lib/cases";
@@ -9,7 +10,7 @@ import { langUrl, pageAlternates } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { projectJsonLd } from "@/lib/jsonld";
 import LangToggle from "@/components/LangToggle";
-import { projectImage } from "@/lib/files";
+import { imageSize, projectImage } from "@/lib/files";
 import { techName } from "@/lib/techNames";
 
 // NOTE: links use plain <a> (full page load) so the build animation restarts on every page.
@@ -49,7 +50,7 @@ export default async function ProjectPage({ params }: Params) {
 
   const section = (title: string, body: React.ReactNode, n: string) => (
     <section data-build="pop" data-label="section" className="card p-6 md:p-9">
-      <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent">{n} — {title}</p>
+      <p className="font-mono text-[0.75rem] uppercase tracking-[0.2em] text-accent">{n} — {title}</p>
       <div className="mt-4 text-[1.02rem] leading-relaxed text-zinc-300">{body}</div>
     </section>
   );
@@ -63,7 +64,7 @@ export default async function ProjectPage({ params }: Params) {
           <span className="hidden sm:inline">{profile.name}</span>
         </a>
         <div className="flex items-center gap-2">
-          <LangToggle />
+          <LangToggle lang={c.lang} />
           <a href={`${px}/#contact`} className="btn btn-primary btn-sm">{c.ui.nav.contact}</a>
         </div>
       </header>
@@ -77,7 +78,7 @@ export default async function ProjectPage({ params }: Params) {
         {p.title}
       </h1>
       <p data-build="type" className="mt-8 max-w-3xl text-lg leading-relaxed text-zinc-200">{cs.intro}</p>
-      <p data-build="type" className="mt-4 max-w-3xl text-sm text-zinc-500">
+      <p data-build="type" className="mt-4 max-w-3xl text-sm text-zinc-400">
         {c.lang === "fr" ? "Étude de cas par" : "Case study by"} <a href={`${px}/about`} className="text-zinc-300 underline decoration-zinc-600 underline-offset-4 hover:text-white" aria-label={aboutLabel}>{profile.name}</a>, {c.role}, EMSI Rabat.
       </p>
 
@@ -94,10 +95,20 @@ export default async function ProjectPage({ params }: Params) {
         )}
       </div>
 
+      {cs.facts && (
+        <dl data-build="pop" data-label="facts" className="mt-10 grid gap-3 sm:grid-cols-3">
+          {cs.facts.map((f) => (
+            <div key={f.label} className="card flex flex-col-reverse justify-end gap-1 p-5">
+              <dt className="text-sm leading-snug text-zinc-400">{f.label}</dt>
+              <dd className="font-display text-4xl leading-none text-white">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
       {shot && (
         <figure data-build="pop" data-label="screenshot" className="card mt-12 overflow-hidden p-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={shot} alt={`${p.title} screenshot`} className="w-full rounded-xl" loading="lazy" />
+          <Image src={shot} {...imageSize(shot)} alt={c.lang === "fr" ? `Capture d'écran de ${p.title}` : `${p.title} screenshot`} sizes="(min-width: 980px) 882px, 100vw" className="h-auto w-full rounded-xl" priority />
         </figure>
       )}
 
@@ -120,8 +131,9 @@ export default async function ProjectPage({ params }: Params) {
           "02"
         )}
         {section(c.ui.results, <p>{cs.results}</p>, "03")}
+        {cs.limits && section(c.ui.limits, <p>{cs.limits}</p>, "04")}
         <div data-build="pop" data-label="tech" className="card p-6 md:p-9">
-          <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent">{c.ui.techUsed}</p>
+          <p className="font-mono text-[0.75rem] uppercase tracking-[0.2em] text-accent">{c.ui.techUsed}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {p.tech.map((t) => (
               <span key={t} className="chip !px-3.5 !py-2 !text-xs">{techName(c.lang, t)}</span>
@@ -130,7 +142,7 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </div>
 
-      <nav className="mt-14 grid gap-4 sm:grid-cols-2" aria-label="Projects">
+      <nav className="mt-14 grid gap-4 sm:grid-cols-2" aria-label={c.ui.paletteProjects}>
         {[
           { x: prev, label: c.ui.prevProject, Icon: ArrowLeft, right: false },
           { x: next, label: c.ui.nextProject, Icon: ArrowRight, right: true },
@@ -142,9 +154,9 @@ export default async function ProjectPage({ params }: Params) {
             data-label="nav"
             className={`card group flex items-center gap-4 p-5 outline-offset-4 focus-visible:outline-2 focus-visible:outline-white active:scale-[0.99] ${right ? "flex-row-reverse text-right" : ""}`}
           >
-            <Icon size={18} className="shrink-0 text-zinc-500 transition-colors group-hover:text-accent" aria-hidden />
+            <Icon size={18} className="shrink-0 text-zinc-400 transition-colors group-hover:text-accent" aria-hidden />
             <span className="min-w-0 flex-1">
-              <span className="block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-zinc-500">{label}</span>
+              <span className="block font-mono text-[0.75rem] uppercase tracking-[0.2em] text-zinc-400">{label}</span>
               <span className="block truncate font-display text-2xl uppercase text-white">{x.title}</span>
             </span>
           </a>

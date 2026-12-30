@@ -233,7 +233,7 @@ const projectsRaw: Project[] = [
       "Data secured at database level with PostgreSQL Row Level Security, role-based access and a tamper-proof, append-only history.",
       "Account-free tracking by code for citizens, with automatic classification suggestions and file summaries.",
     ],
-    tech: ["PostgreSQL", "Row Level Security", "Bilingual FR/AR", "Role-based access"],
+    tech: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Row Level Security", "Tailwind CSS", "Groq AI", "Google Gemini AI", "Bilingual FR/AR"],
     live: "https://suivi-dossiers-sidi-kacem.vercel.app/",
     code: null, // (private, institutional project) -> hidden
   },
@@ -279,7 +279,7 @@ export const experience = [
       "Secured the data at database level with PostgreSQL Row Level Security, role-based access and a tamper-proof, append-only history.",
       "Added account-free tracking by code for citizens, with automatic classification suggestions and file summaries.",
     ],
-    tech: ["PostgreSQL", "Row Level Security"],
+    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Row Level Security"],
     highlight: null as string | null,
     link: "https://suivi-dossiers-sidi-kacem.vercel.app/" as string | null,
   },

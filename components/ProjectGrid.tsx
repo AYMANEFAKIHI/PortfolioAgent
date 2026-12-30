@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight, Github } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { techName } from "@/lib/techNames";
@@ -46,7 +47,7 @@ export default function ProjectGrid({ projects, labels, images = {}, lang = "en"
               onClick={() => setActive(x.id)}
               aria-pressed={active === x.id}
               disabled={count === 0}
-              className="rounded-full border border-zinc-800 bg-[#0e0e10] px-3.5 py-1.5 font-mono text-xs text-zinc-300 transition-all hover:border-zinc-500 hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-bg"
+              className="rounded-full border border-zinc-800 bg-[#0e0e10] px-4 py-2.5 font-mono text-xs text-zinc-300 transition-all hover:border-zinc-500 hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-bg"
             >
               {label} <span className="opacity-80">{count}</span>
             </button>
@@ -60,18 +61,17 @@ export default function ProjectGrid({ projects, labels, images = {}, lang = "en"
             <article data-build="pop" data-label="card" className="card flex w-full flex-col p-6">
               {images[p.slug] && !p.private && (
                 <a href={`${lang === "fr" ? "/fr" : ""}/projects/${p.slug}`} tabIndex={-1} aria-hidden className="-mx-2 -mt-2 mb-5 block overflow-hidden rounded-xl border border-white/10 bg-[#0b0b0d]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={images[p.slug]!} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]" />
+                  <Image src={images[p.slug]!} alt="" width={800} height={500} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]" />
                 </a>
               )}
               <div className="flex items-start justify-between gap-4">
                 <span className="font-display text-5xl leading-none text-zinc-500">{String(idx + 1).padStart(2, "0")}</span>
-                <span className="max-w-[60%] pt-1 text-right font-mono text-[0.65rem] uppercase leading-snug tracking-[0.14em] text-accent">
+                <span className="max-w-[60%] pt-1 text-right font-mono text-[0.75rem] uppercase leading-snug tracking-[0.14em] text-accent">
                   {p.category}
                 </span>
               </div>
               {status[p.slug] !== undefined && (
-                <p className="mt-4 inline-flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-wider text-zinc-400">
+                <p className="mt-4 inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-wider text-zinc-400">
                   <span className={`h-2 w-2 rounded-full ${status[p.slug] ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.8)]" : "bg-zinc-600"}`} aria-hidden />
                   {status[p.slug] ? labels.statusOnline : p.maintenance ? labels.statusMaintenance : labels.statusOffline}
                 </p>

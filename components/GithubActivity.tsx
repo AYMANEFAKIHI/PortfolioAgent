@@ -28,7 +28,7 @@ export default async function GithubActivity({ c }: { c: Content }) {
   return (
     <div className="mt-20">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{c.ui.githubTitle}</h3>
+        <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">{c.ui.githubTitle}</h3>
         <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
           {c.ui.githubAll} <ArrowUpRight size={14} aria-hidden />
         </a>
@@ -46,10 +46,10 @@ export default async function GithubActivity({ c }: { c: Content }) {
             >
               <span className="flex items-start justify-between gap-3">
                 <span className="break-all font-mono text-[0.95rem] font-medium text-white group-hover:text-accent">{r.name}</span>
-                <ArrowUpRight size={16} className="mt-0.5 shrink-0 text-zinc-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden />
+                <ArrowUpRight size={16} className="mt-0.5 shrink-0 text-zinc-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden />
               </span>
               {r.description && <span className="text-[0.85rem] leading-relaxed text-zinc-400">{r.description}</span>}
-              <span className="mt-auto flex flex-wrap items-center gap-2 pt-1 font-mono text-[0.68rem] text-zinc-400">
+              <span className="mt-auto flex flex-wrap items-center gap-2 pt-1 font-mono text-[0.75rem] text-zinc-400">
                 {r.language && <span className="chip">{r.language}</span>}
                 {r.stargazers_count > 0 && (
                   <span className="inline-flex items-center gap-1"><Star size={12} aria-hidden /> {r.stargazers_count}</span>

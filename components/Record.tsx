@@ -15,23 +15,23 @@ export default function Record({ c }: { c: Content }) {
       <div className="mt-14 grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div className="space-y-14">
           <div>
-            <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{c.ui.experience}</h3>
+            <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">{c.ui.experience}</h3>
             <div className="tl mt-6 space-y-5">
               {experience.map((e) => (
                 <div key={e.role} className="tl-item">
                   <article data-build="pop" data-label="card" className="card p-6">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">{e.dates}</p>
+                        <p className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-accent">{e.dates}</p>
                         <h4 className="mt-2 font-display text-3xl uppercase leading-none text-white">{e.role}</h4>
                         <p className="mt-1.5 text-sm text-zinc-300">
-                          {e.org} <span className="text-zinc-500">· {e.place}</span>
+                          {e.org} <span className="text-zinc-400">· {e.place}</span>
                         </p>
                       </div>
                       {e.highlight && (
                         <div className="rounded-xl border border-accent/40 bg-accent/10 px-3 py-2 text-right">
                           <div className="font-display text-3xl leading-none text-accent">{e.highlight}</div>
-                          <div className="mt-1 font-mono text-[0.58rem] uppercase tracking-wider text-zinc-400">{c.ui.efficiency}</div>
+                          <div className="mt-1 font-mono text-[0.75rem] uppercase tracking-wider text-zinc-400">{c.ui.efficiency}</div>
                         </div>
                       )}
                     </div>
@@ -41,7 +41,7 @@ export default function Record({ c }: { c: Content }) {
                       ))}
                     </ul>
                     {e.link && (
-                      <a href={e.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent hover:underline">
+                      <a href={e.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-accent hover:underline">
                         {c.ui.liveSite} <ArrowUpRight size={13} aria-hidden />
                       </a>
                     )}
@@ -59,14 +59,14 @@ export default function Record({ c }: { c: Content }) {
           </div>
 
           <div>
-            <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{c.ui.education}</h3>
+            <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">{c.ui.education}</h3>
             <div className="tl mt-6 space-y-4">
               {education.map((e) => (
                 <div key={e.dates + e.detail} className="tl-item">
                   <div data-build="pop" data-label="card" className="card px-5 py-4">
-                    <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">
+                    <p className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-accent">
                       {e.dates}
-                      {e.note && <span className="text-zinc-500"> · {e.note}</span>}
+                      {e.note && <span className="text-zinc-400"> · {e.note}</span>}
                     </p>
                     <p className="mt-1.5 font-display text-2xl uppercase leading-tight text-white">{e.title}</p>
                     <p className="text-sm text-zinc-400">{e.detail}</p>
@@ -78,18 +78,18 @@ export default function Record({ c }: { c: Content }) {
 
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{c.ui.languages}</h3>
+              <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">{c.ui.languages}</h3>
               <div data-build="pop" data-label="card" className="card mt-6 divide-y divide-white/5">
                 {c.languages.map((l) => (
                   <div key={l.name} className="flex items-baseline justify-between gap-3 px-5 py-3.5">
                     <span className="text-[0.92rem] font-medium text-zinc-100">{l.name}</span>
-                    <span className="font-mono text-[0.68rem] uppercase tracking-wider text-accent">{l.level}</span>
+                    <span className="font-mono text-[0.75rem] uppercase tracking-wider text-accent">{l.level}</span>
                   </div>
                 ))}
               </div>
             </div>
             <div>
-              <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{c.ui.volunteering}</h3>
+              <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">{c.ui.volunteering}</h3>
               <div data-build="pop" data-label="card" className="card mt-6 px-5 py-4">
                 {c.volunteering.map((v) => (
                   <div key={v.role}>
@@ -103,7 +103,7 @@ export default function Record({ c }: { c: Content }) {
         </div>
 
         <div>
-          <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{c.ui.certifications}</h3>
+          <h3 data-build="type" className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">{c.ui.certifications}</h3>
           <div data-build="pop" data-label="card" className="card mt-6 overflow-hidden">
             <CertificateShowcase files={getCertificateFiles(c.lang)} featured={FEATURED} labels={c.ui} />
           </div>

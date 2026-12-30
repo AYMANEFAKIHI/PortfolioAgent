@@ -149,7 +149,7 @@ export default function CommandPalette({ items, labels, lang }: { items: Palette
     <div className="fixed inset-0 z-[160] flex items-start justify-center bg-black/75 px-3 pt-[12vh]" onMouseDown={(e) => e.target === e.currentTarget && hide()}>
       <div role="dialog" aria-modal="true" aria-label={labels.hint} className="w-full max-w-[640px] overflow-hidden rounded-2xl border border-zinc-800 bg-[#0b0b0d] shadow-2xl">
         <div className="flex items-center gap-3 border-b border-zinc-800 px-4">
-          <Search size={16} className="shrink-0 text-zinc-500" aria-hidden />
+          <Search size={16} className="shrink-0 text-zinc-400" aria-hidden />
           <input
             ref={input}
             value={q}
@@ -160,11 +160,11 @@ export default function CommandPalette({ items, labels, lang }: { items: Palette
             aria-controls="palette-list"
             aria-activedescendant={results[idx] ? `pal-${results[idx].id}` : undefined}
             aria-label={labels.hint}
-            className="h-14 w-full bg-transparent text-base text-white outline-none placeholder:text-zinc-500"
+            className="h-14 w-full bg-transparent text-base text-white outline-none placeholder:text-zinc-400"
             autoComplete="off"
             spellCheck={false}
           />
-          <kbd className="hidden shrink-0 rounded border border-zinc-700 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400 sm:block">Esc</kbd>
+          <kbd className="hidden shrink-0 rounded border border-zinc-700 px-1.5 py-0.5 font-mono text-[0.75rem] text-zinc-400 sm:block">Esc</kbd>
         </div>
         <ul id="palette-list" ref={list} role="listbox" className="max-h-[52vh] overflow-auto p-2">
           {results.length === 0 && <li className="px-3 py-8 text-center text-sm text-zinc-400">{labels.none}</li>}
@@ -173,7 +173,7 @@ export default function CommandPalette({ items, labels, lang }: { items: Palette
             lastGroup = it.group;
             return (
               <li key={it.id} role="presentation">
-                {head && <div className="px-3 pb-1 pt-3 font-mono text-[11px] uppercase tracking-widest text-zinc-400">{groupName(it.group)}</div>}
+                {head && <div className="px-3 pb-1 pt-3 font-mono text-[0.75rem] uppercase tracking-widest text-zinc-400">{groupName(it.group)}</div>}
                 <div
                   id={`pal-${it.id}`}
                   role="option"

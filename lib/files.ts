@@ -16,6 +16,12 @@ export function projectImage(slug: string): string | null {
   return null;
 }
 
+/** Width and height from the PNG header, so the page keeps the right space while the image loads. */
+export function imageSize(src: string): { width: number; height: number } {
+  const b = fs.readFileSync(path.join(process.cwd(), "public", src));
+  return src.endsWith(".png") ? { width: b.readUInt32BE(16), height: b.readUInt32BE(20) } : { width: 1600, height: 1000 };
+}
+
 /** Redacted preview image of the resume (no phone number) used by the in-page viewer. */
 export const hasResumePreview = () => pub("resume-preview.webp");
 

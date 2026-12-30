@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { allow } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
@@ -22,12 +23,16 @@ export async function POST(req: Request) {
   }
   if (data.website) return NextResponse.json({ ok: true }); // honeypot: pretend success
 
-  const name = (data.name ?? "").toString().trim().slice(0, 120);
+  const name = (data.name ?? "").toString().replace(/\s+/g, " ").trim().slice(0, 120);
   const email = (data.email ?? "").toString().trim().slice(0, 160);
   const message = (data.message ?? "").toString().trim().slice(0, 4000);
   if (!name || !message || !/^\S+@\S+\.\S+$/.test(email)) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
+
+  // Vercel sets x-forwarded-for itself, so visitors cannot fake it there.
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  if (!allow(ip)) return NextResponse.json({ error: "too_many" }, { status: 429 });
 
   const transporter = nodemailer.createTransport({
     service: "gmail",

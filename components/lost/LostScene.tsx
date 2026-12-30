@@ -138,7 +138,7 @@ export default function LostScene({ words, home, soundOn, soundOff, hint }: Prop
         </button>
         <a href={home} className="btn btn-primary btn-sm">{words.cta}</a>
       </div>
-      <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 px-5 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">{hint}</p>
+      <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 px-5 text-center font-mono text-[0.75rem] uppercase tracking-[0.18em] text-zinc-400">{hint}</p>
     </div>
   );
 }

@@ -37,7 +37,7 @@ export default function Hero({ c }: { c: Content }) {
               {l}
             </a>
           ))}
-          <LangToggle />
+          <LangToggle lang={c.lang} />
           <a href="#contact" className="btn btn-primary btn-sm">{c.ui.nav.contact}</a>
         </nav>
       </header>
@@ -104,7 +104,7 @@ export default function Hero({ c }: { c: Content }) {
             <p data-build="type" data-order="4" data-hero className="mt-4 font-mono text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-accent md:text-sm">
               {c.role}
             </p>
-            <p data-build="pop" data-order="4" data-hero data-label="badge" className="mt-3 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-wider text-zinc-100">
+            <p data-build="pop" data-order="4" data-hero data-label="badge" className="mt-3 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 font-mono text-[0.75rem] uppercase tracking-wider text-zinc-100">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
               {c.ui.seeking}
             </p>
@@ -140,7 +140,7 @@ export default function Hero({ c }: { c: Content }) {
                 className="flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-[#0c0c0e] px-5 py-4 lg:max-w-[270px] lg:flex-col lg:items-end lg:gap-1 lg:text-right"
               >
                 <dt className="font-display text-5xl leading-none text-white lg:text-6xl">{s.value}</dt>
-                <dd className="font-mono text-[0.7rem] uppercase leading-snug tracking-wider text-zinc-400">{s.label}</dd>
+                <dd className="font-mono text-[0.75rem] uppercase leading-snug tracking-wider text-zinc-400">{s.label}</dd>
               </div>
             ))}
           </dl>

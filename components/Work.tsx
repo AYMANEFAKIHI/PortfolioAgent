@@ -18,7 +18,7 @@ export default function Work({ c }: { c: Content }) {
             {c.stats.map((s, i) => (
               <div key={i} data-build="pop" data-label="stat" className="rounded-xl border border-white/10 bg-[#0c0c0e] p-3 text-left lg:text-right">
                 <div className="font-display text-3xl leading-none text-white">{s.value}</div>
-                <div className="mt-1.5 font-mono text-[0.6rem] uppercase leading-snug tracking-wider text-zinc-400">{s.label}</div>
+                <div className="mt-1.5 font-mono text-[0.75rem] uppercase leading-snug tracking-wider text-zinc-400">{s.label}</div>
               </div>
             ))}
           </div>

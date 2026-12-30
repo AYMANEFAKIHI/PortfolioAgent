@@ -114,7 +114,7 @@ html.build-mode .boot { display: flex; animation: bootkill 0.01s 10s forwards; }
 .btn-ghost { background: transparent; color: #e4e4e7; border-color: #3f3f46; }
 .btn-ghost:hover { border-color: #a1a1aa; background: rgba(255, 255, 255, 0.05); transform: translateY(-1px); }
 .btn-ghost:active { background: rgba(255, 255, 255, 0.1); transform: translateY(1px) scale(0.98); }
-.btn-sm { height: 2.1rem; padding: 0 0.85rem; font-size: 0.8rem; border-radius: 0.6rem; }
+.btn-sm { height: 2.5rem; padding: 0 0.85rem; font-size: 0.8rem; border-radius: 0.6rem; }
 
 /* ───────── Dock ───────── */
 .dock {
@@ -135,11 +135,11 @@ html.build-mode .boot { display: flex; animation: bootkill 0.01s 10s forwards; }
 .dock-btn:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
 .dock-btn[aria-pressed="true"] { color: var(--accent); }
 .dock-btn[data-active="true"] { background: var(--accent); color: #09090b; }
-.dock-btn kbd { font: inherit; font-size: 10px; padding: 2px 5px; border-radius: 4px; border: 1px solid #3f3f46; color: #a1a1aa; }
+.dock-btn kbd { font: inherit; font-size: 12px; padding: 2px 5px; border-radius: 4px; border: 1px solid #3f3f46; color: #a1a1aa; }
 .dock-btn[data-active="true"] kbd { border-color: rgba(0, 0, 0, 0.4); color: #09090b; }
 .dock-sep { width: 1px; margin: 8px 2px; background: #2a2a2e; }
 @media (max-width: 520px) {
-  .dock-btn { padding: 0 9px; gap: 4px; font-size: 11px; }
+  .dock-btn { padding: 0 9px; gap: 4px; }
   .dock-btn kbd, .dock-label-sm { display: none; }
   /* icon-only dock on phones: labels stay readable by screen readers */
   .dock-btn span:not(.dock-label-sm) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -195,11 +195,11 @@ html.build-mode .boot { display: flex; animation: bootkill 0.01s 10s forwards; }
 .chip {
   display: inline-flex; align-items: center; padding: 0.28rem 0.65rem; border-radius: 999px;
   border: 1px solid #27272a; background: #0e0e10; color: #c4c4cc;
-  font: 500 11px/1.2 var(--font-mono); letter-spacing: 0.01em;
+  font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.01em;
 }
 .bullets li { position: relative; padding-left: 1.1rem; }
 .bullets li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 2px; background: var(--accent); }
-.label { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+.label { font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
 .based::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255, 59, 47, 0.18); vertical-align: 1px; }
 
 /* ───────── Marquee ───────── */

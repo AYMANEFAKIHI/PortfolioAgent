@@ -1,18 +1,18 @@
 // Case-study text for each project (provided by Aymane). Keys match Project.n.
 
 export type Solution = string | { label: string; text: string }[];
-export type Case = { intro: string; problem: string; solution: Solution; results: string };
+export type Case = { intro: string; problem: string; solution: Solution; results: string; facts?: { value: string; label: string }[]; limits?: string };
 
 export const cases: Record<string, { en: Case; fr: Case }> = {
   "01": {
     en: {
-      intro: "The Central Portal is a student-built entry point to EMSI news, services and resources.",
+      intro: "The Central Portal is the entry point to EMSI news, services and resources. Built with Yassine Ezziani.",
       problem: "Useful information was spread across groups, documents and separate sites. The goal was to bring news, services and links into one responsive place.",
       solution: "A fast static site in HTML, CSS and vanilla JavaScript. News, services and resources each have their own script, and the portal links to StudyHub, Connect and Delegation. Student requests are collected through forms, so there is no server to maintain.",
       results: "One place for students to find EMSI news, tools and resources.",
     },
     fr: {
-      intro: "Le Portail Central est un point d'entrée, créé par des étudiants, vers les actualités, services et ressources EMSI.",
+      intro: "Le Portail Central est le point d'entrée vers les actualités, services et ressources EMSI. Réalisé avec Yassine Ezziani.",
       problem: "Les informations utiles étaient dispersées entre groupes, documents et sites séparés. L'objectif : réunir actualités, services et liens dans un seul espace responsive.",
       solution: "Un site statique rapide en HTML, CSS et JavaScript vanilla. Actualités, services et ressources ont chacun leur script, et le portail renvoie vers StudyHub, Connect et Delegation. Les demandes des étudiants passent par des formulaires : aucun serveur à maintenir.",
       results: "Un seul endroit où les étudiants trouvent actualités, outils et ressources EMSI.",
@@ -20,13 +20,13 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
   },
   "02": {
     en: {
-      intro: "EMSI Connect helps students find someone to swap campus or group with, and find housing near their campus.",
+      intro: "EMSI Connect helps students find someone to swap campus or group with, and find housing near their campus. Built with Yassine Ezziani.",
       problem: "Swap requests and housing offers were lost in group chats. The goal was to make them easy to publish and search.",
       solution: "Three boards in HTML, Tailwind CSS and vanilla JavaScript share one data module written for Supabase, with row-level security rules so only the author can delete a listing. Without a database, the site runs in a clearly labelled demo mode that keeps listings in the browser.",
       results: "Students can filter listings by city and campus instead of scrolling through chats.",
     },
     fr: {
-      intro: "EMSI Connect aide les étudiants à trouver avec qui échanger de campus ou de groupe, et à se loger près de leur campus.",
+      intro: "EMSI Connect aide les étudiants à trouver avec qui échanger de campus ou de groupe, et à se loger près de leur campus. Réalisé avec Yassine Ezziani.",
       problem: "Les demandes d'échange et les offres de logement se perdaient dans les groupes de discussion. L'objectif : les rendre faciles à publier et à retrouver.",
       solution: "Trois espaces en HTML, Tailwind CSS et JavaScript vanilla partagent un module de données conçu pour Supabase, avec des règles de sécurité par ligne pour que seul l'auteur puisse supprimer son annonce. Sans base de données, le site fonctionne en mode démo, clairement indiqué, et garde les annonces dans le navigateur.",
       results: "Les étudiants filtrent les annonces par ville et campus au lieu de parcourir des conversations.",
@@ -34,13 +34,13 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
   },
   "03": {
     en: {
-      intro: "StudyHub is a library of course materials for EMSI students.",
+      intro: "StudyHub is a library of course materials for EMSI students. Built with Yassine Ezziani.",
       problem: "Course files were shared in scattered chats and folders, and were hard to find before exams.",
       solution: "A static HTML, CSS and JavaScript site that organises Google Drive resources by programme, year and module. Files stay on Drive, so the site is light and has no server to fail during exams.",
       results: "Students reach the materials for their module in a few clicks.",
     },
     fr: {
-      intro: "StudyHub est une bibliothèque de supports de cours pour les étudiants de l'EMSI.",
+      intro: "StudyHub est une bibliothèque de supports de cours pour les étudiants de l'EMSI. Réalisé avec Yassine Ezziani.",
       problem: "Les fichiers de cours étaient dispersés entre conversations et dossiers, et difficiles à retrouver avant les examens.",
       solution: "Un site statique en HTML, CSS et JavaScript qui classe des ressources Google Drive par filière, année et module. Les fichiers restent sur Drive : le site est léger et n'a pas de serveur qui puisse tomber pendant les examens.",
       results: "Les étudiants accèdent aux supports de leur module en quelques clics.",
@@ -48,13 +48,13 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
   },
   "04": {
     en: {
-      intro: "EMSI Delegation explains what class representatives do and how to become one.",
+      intro: "EMSI Delegation explains what class representatives do and how to become one. Built with Yassine Ezziani.",
       problem: "Students did not know what the role involved or which steps to follow.",
       solution: "A static, responsive HTML and CSS site covering the role towards the administration, teachers and students, then the nomination process step by step. Applications to the council go through an online form.",
       results: "The whole process is described in one place that can be shared with any class.",
     },
     fr: {
-      intro: "EMSI Delegation explique le rôle des délégués de classe et comment le devenir.",
+      intro: "EMSI Delegation explique le rôle des délégués de classe et comment le devenir. Réalisé avec Yassine Ezziani.",
       problem: "Les étudiants ne connaissaient ni le contenu du rôle ni les étapes à suivre.",
       solution: "Un site statique et responsive en HTML et CSS qui présente le rôle auprès de l'administration, des professeurs et des étudiants, puis la procédure de nomination étape par étape. Les candidatures au conseil passent par un formulaire en ligne.",
       results: "Toute la procédure est décrite à un seul endroit, facile à partager avec chaque classe.",
@@ -76,82 +76,124 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
   },
   "06": {
     en: {
-      intro: "The Offline Chatbot & Rule Editor is a standalone application built to demonstrate mastery of client-side logic and state persistence.",
-      problem: "To create a functional, customizable chatbot that operates entirely client-side, proving strong command over core JavaScript fundamentals, parsing, and data manipulation.",
-      solution: "A Vanilla JavaScript application where conversational rules are defined and managed within a JSON structure. A custom front-end editor lets users define new rule patterns and responses, stored locally (via localStorage, enabling offline capability). The core technical challenge was developing efficient logic to parse user input against the dynamic rule set.",
-      results: "A clean, functional demonstration of fundamental JavaScript logic, JSON processing, and reliable client-side state management — skills essential for any modern front-end developer.",
+      intro: "A chatbot that answers from rules you write yourself. It runs entirely in the browser, with no server and no account.",
+      problem: "I wanted a chatbot whose answers anyone could read, change and understand, and that needs no AI service to work.",
+      solution: [
+        { label: "Rule engine", text: "Each rule has text patterns, possible answers and optional conditions. The first pattern that matches the message wins, and a fallback answers the rest." },
+        { label: "Context", text: "The bot can remember a name or a pending question and use it in later answers." },
+        { label: "Editor", text: "Rules can be added, edited, deleted, imported and exported as JSON from the page." },
+      ],
+      results: "A working demo with 11 starter rules. Rules, history and usage counts stay in the visitor's own browser (localStorage).",
     },
     fr: {
-      intro: "Offline Chatbot & Rule Editor est une application autonome conçue pour démontrer la maîtrise de la logique côté client et de la persistance d'état.",
-      problem: "Créer un chatbot fonctionnel et personnalisable qui tourne entièrement côté client, et prouver une bonne maîtrise des bases de JavaScript, de l'analyse de texte et de la manipulation de données.",
-      solution: "Une application JavaScript vanilla où les règles de conversation sont définies et gérées dans une structure JSON. Un éditeur front-end sur mesure permet de créer de nouveaux motifs de règles et de réponses, stockés localement (via localStorage, ce qui permet le mode hors ligne). Le principal défi technique : une logique efficace pour analyser la saisie de l'utilisateur par rapport à un ensemble de règles dynamique.",
-      results: "Une démonstration claire et fonctionnelle de la logique JavaScript fondamentale, du traitement JSON et d'une gestion d'état côté client fiable — des compétences essentielles pour tout développeur front-end moderne.",
+      intro: "Un chatbot qui répond à partir de règles que vous écrivez vous-même. Il tourne entièrement dans le navigateur, sans serveur ni compte.",
+      problem: "Je voulais un chatbot dont chacun peut lire, modifier et comprendre les réponses, et qui n'a besoin d'aucun service d'IA pour fonctionner.",
+      solution: [
+        { label: "Moteur de règles", text: "Chaque règle contient des motifs de texte, des réponses possibles et des conditions facultatives. Le premier motif qui correspond au message l'emporte ; une réponse par défaut couvre le reste." },
+        { label: "Contexte", text: "Le bot peut retenir un nom ou une question en attente et s'en servir dans les réponses suivantes." },
+        { label: "Éditeur", text: "Les règles s'ajoutent, se modifient, se suppriment, s'importent et s'exportent en JSON depuis la page." },
+      ],
+      results: "Une démo fonctionnelle avec 11 règles de départ. Règles, historique et statistiques restent dans le navigateur du visiteur (localStorage).",
     },
   },
   "07": {
     en: {
-      intro: "WebSlide Generator was conceived in direct response to the surge of AI-driven presentation tools. While these tools offer speed, they often compromise on design control, thematic coherence, and portability of the final asset.",
-      problem: "To provide a robust, developer-centric solution: a declarative template system built on Next.js. The architecture guarantees a \"high-fidelity, dependency-free HTML/CSS export\", giving the user aesthetic mastery and technical longevity that automated tools cannot match.",
-      solution: "Uses a Next.js framework with TypeScript for type-safe rendering of complex, nested slide structures. Implements a custom export mechanism to generate clean, self-contained HTML/CSS packaged as a ZIP file. The generated code is dependency-free, promoting portability and longevity.",
-      results: "A professional-grade presentation tool highly valued by developers and designers who require full control over their output without heavy third-party software.",
+      intro: "A tool that turns simple forms into responsive HTML/CSS presentations you can download and keep.",
+      problem: "Slide tools often lock the result inside their own format. I wanted presentations that stay plain HTML and CSS, open anywhere and can be edited by hand.",
+      solution: "Each template is a folder with its fields (JSON), its HTML and its CSS. The Next.js app builds an editing form from those fields, shows a live preview and exports the whole presentation as a ZIP or a PDF. An admin page adds new templates.",
+      results: "18 slide templates for introductions, content and conclusions, with themes for colours and fonts.",
     },
     fr: {
-      intro: "WebSlide Generator est né en réponse directe à l'essor des outils de présentation pilotés par l'IA. Rapides, ces outils sacrifient souvent le contrôle du design, la cohérence thématique et la portabilité du livrable final.",
-      problem: "Proposer une solution robuste, pensée pour les développeurs : un système de modèles déclaratifs construit sur Next.js. L'architecture garantit un « export HTML/CSS haute fidélité et sans dépendances », qui donne à l'utilisateur une maîtrise esthétique et une longévité technique que les outils automatisés ne peuvent pas offrir.",
-      solution: "Utilise Next.js avec TypeScript pour un rendu typé de structures de diapositives complexes et imbriquées. Un mécanisme d'export sur mesure génère un HTML/CSS propre et autonome, livré dans une archive ZIP. Le code généré est sans dépendances, ce qui favorise la portabilité et la durabilité.",
-      results: "Un outil de présentation de niveau professionnel, très apprécié des développeurs et designers qui veulent un contrôle total sur leur résultat sans logiciel tiers lourd.",
+      intro: "Un outil qui transforme de simples formulaires en présentations HTML/CSS responsives, à télécharger et à garder.",
+      problem: "Les outils de présentation enferment souvent le résultat dans leur propre format. Je voulais des présentations en HTML et CSS simples, lisibles partout et modifiables à la main.",
+      solution: "Chaque modèle est un dossier avec ses champs (JSON), son HTML et son CSS. L'application Next.js construit le formulaire à partir de ces champs, affiche un aperçu en direct et exporte la présentation en ZIP ou en PDF. Une page d'administration permet d'ajouter des modèles.",
+      results: "18 modèles de diapositives pour les introductions, contenus et conclusions, avec des thèmes de couleurs et de polices.",
     },
   },
   "08": {
     en: {
-      intro: "The Arduino Student Lab bridges the gap between theoretical electrical/physical concepts and practical application. It serves as a comprehensive educational resource for students interested in hardware programming and IoT.",
-      problem: "Existing Arduino tutorials are often fragmented or overly technical. The goal was to create a single, clear, highly visual learning path using a project-based approach to master fundamental concepts like digital/analog I/O, PWM, and sensor integration.",
-      solution: "Developed using pure HTML5, CSS3, and JavaScript (Vanilla JS) for maximum compatibility and lightweight performance. Features detailed, step-by-step tutorials with embedded circuit diagrams and runnable code snippets, making complex concepts accessible.",
-      results: "Provides a reliable starting point for physical computing, demonstrating the ability to translate technical knowledge into clear, structured, and user-friendly documentation.",
+      intro: "A free course of 100 Arduino projects, from a first LED to sensors and alarms.",
+      problem: "Arduino tutorials are scattered, and many skip the wiring or the reasons behind it. The goal was one path a beginner can follow in order.",
+      solution: "Every project page has the same four parts: the concept, the list of components, the wiring pin by pin and the full code with a copy button. A roadmap and a glossary connect the projects. It is plain HTML, CSS and JavaScript, so it loads fast and needs no server.",
+      results: "100 projects online in one consistent format, free and without an account.",
     },
     fr: {
-      intro: "The Arduino Student Lab fait le lien entre les concepts théoriques d'électricité et de physique et leur application pratique. C'est une ressource éducative complète pour les étudiants intéressés par la programmation matérielle et l'IoT.",
-      problem: "Les tutoriels Arduino existants sont souvent fragmentés ou trop techniques. L'objectif : créer un parcours d'apprentissage unique, clair et très visuel, par projets, pour maîtriser les concepts fondamentaux comme les E/S numériques et analogiques, la PWM et l'intégration de capteurs.",
-      solution: "Développé en HTML5, CSS3 et JavaScript pur (Vanilla JS) pour une compatibilité maximale et des performances légères. Propose des tutoriels détaillés, pas à pas, avec schémas de circuits intégrés et extraits de code exécutables, pour rendre accessibles des concepts complexes.",
-      results: "Un point de départ fiable en informatique physique, qui montre la capacité à transformer un savoir technique en documentation claire, structurée et agréable à utiliser.",
+      intro: "Un cours gratuit de 100 projets Arduino, de la première LED aux capteurs et aux alarmes.",
+      problem: "Les tutoriels Arduino sont dispersés, et beaucoup passent vite sur le câblage ou ses raisons. L'objectif : un seul parcours qu'un débutant peut suivre dans l'ordre.",
+      solution: "Chaque page de projet a les mêmes quatre parties : le concept, la liste des composants, le câblage broche par broche et le code complet avec un bouton de copie. Une feuille de route et un glossaire relient les projets. Le site est en HTML, CSS et JavaScript simples : il se charge vite et n'a pas besoin de serveur.",
+      results: "100 projets en ligne dans un format unique, gratuits et sans compte.",
     },
   },
   "09": {
     en: {
-      intro: "ExamBuilder (L'Examen Parfait) is an AI-driven solution designed to streamline the workflow for demanding educators. By leveraging large language models, it removes the friction of manual exam drafting and formatting.",
-      problem: "Teachers spend significant time creating balanced exam questions and managing layout. The goal was to build a tool that generates high-quality content instantly while ensuring a clean, printable output.",
-      solution: "A React and TypeScript editor with a live A4 preview, backed by an Express API and a MySQL database. The AI assistant runs through the server on Groq, so the API key never reaches the browser. Teachers can reuse questions from a bank, save versions, share a read-only link and export to PDF or Word. The interface works in French, English and Arabic, including right-to-left layout.",
-      results: "One tool covers the whole path from a blank page to a printable exam and its answer key.",
+      intro: "ExamBuilder helps teachers write, lay out and export an exam from one page, with an AI assistant that suggests questions.",
+      problem: "Preparing an exam means writing balanced questions, then fighting with the layout in a word processor. The goal was one tool for both, usable in French, English and Arabic.",
+      solution: [
+        { label: "Editor", text: "Blocks are dragged into place next to a live A4 preview. It is built with React and TypeScript." },
+        { label: "AI through the server", text: "The assistant writes questions, reviews an exam and drafts the answer key. Requests go through the Express API, so the Groq key never reaches the browser." },
+        { label: "Access control", text: "Every exam, version and score is checked against its owner on the server. Someone else's exam answers as if it did not exist." },
+        { label: "Fair daily limit", text: "The limit is checked and counted in a single database update, so sending many requests at once cannot get around it." },
+      ],
+      results: "Online and usable from a blank page to a printable exam and its answer key. In a test with 45 AI requests sent at the same moment, exactly 30 were accepted.",
+      facts: [
+        { value: "29", label: "types of exam block, from multiple choice to graphs and formulas" },
+        { value: "3", label: "interface languages, including right-to-left Arabic" },
+        { value: "30", label: "AI requests a day per teacher, enforced by the server" },
+      ],
+      limits: "The project has no automated test suite yet, and nothing stops one person from opening several accounts. Those are the next two things to fix.",
     },
     fr: {
-      intro: "ExamBuilder (L'Examen Parfait) est une solution propulsée par l'IA qui simplifie le quotidien des enseignants exigeants. Grâce aux grands modèles de langage, elle supprime la lourdeur de la rédaction et de la mise en forme manuelles des examens.",
-      problem: "Les enseignants passent beaucoup de temps à créer des questions d'examen équilibrées et à gérer la mise en page. L'objectif : un outil qui génère instantanément du contenu de qualité tout en garantissant un résultat propre et imprimable.",
-      solution: "Un éditeur React et TypeScript avec aperçu A4 en direct, relié à une API Express et à une base MySQL. L'assistant IA passe par le serveur avec Groq : la clé API n'atteint jamais le navigateur. Les enseignants réutilisent les questions d'une banque, enregistrent des versions, partagent un lien en lecture seule et exportent en PDF ou Word. L'interface fonctionne en français, anglais et arabe, y compris de droite à gauche.",
-      results: "Un seul outil couvre tout le parcours, de la page blanche à l'examen imprimable et son corrigé.",
+      intro: "ExamBuilder aide les enseignants à rédiger, mettre en page et exporter un examen depuis une seule page, avec un assistant IA qui propose des questions.",
+      problem: "Préparer un examen, c'est rédiger des questions équilibrées, puis se battre avec la mise en page dans un traitement de texte. L'objectif : un seul outil pour les deux, en français, anglais et arabe.",
+      solution: [
+        { label: "Éditeur", text: "Les blocs se placent par glisser-déposer à côté d'un aperçu A4 en direct. Il est construit avec React et TypeScript." },
+        { label: "IA via le serveur", text: "L'assistant rédige des questions, relit un examen et prépare le corrigé. Les demandes passent par l'API Express : la clé Groq n'atteint jamais le navigateur." },
+        { label: "Contrôle d'accès", text: "Chaque examen, version et note est vérifié côté serveur par rapport à son propriétaire. L'examen d'un autre répond comme s'il n'existait pas." },
+        { label: "Limite quotidienne fiable", text: "La limite est vérifiée et comptée en une seule mise à jour de la base : envoyer beaucoup de demandes à la fois ne permet pas de la contourner." },
+      ],
+      results: "En ligne et utilisable de la page blanche à l'examen imprimable et son corrigé. Lors d'un test avec 45 demandes IA envoyées au même moment, exactement 30 ont été acceptées.",
+      facts: [
+        { value: "29", label: "types de blocs d'examen, du QCM aux graphiques et formules" },
+        { value: "3", label: "langues d'interface, dont l'arabe de droite à gauche" },
+        { value: "30", label: "demandes IA par jour et par enseignant, contrôlées par le serveur" },
+      ],
+      limits: "Le projet n'a pas encore de tests automatisés, et rien n'empêche une personne d'ouvrir plusieurs comptes. Ce sont les deux prochains points à corriger.",
     },
   },
   "10": {
     en: {
-      intro: "InternIQ was built to disrupt the inefficient manual internship search process. It provides an automated, intelligence-driven bridge between students and recruiters in the Moroccan market (Rekrute.ma, Emploi.ma, LinkedIn).",
-      problem: "Most students use generic applications that yield low response rates. The goal was to build a tool that provides \"10x speed\" by automating the search, analysis, and customization phases of the job hunt.",
+      intro: "InternIQ helps Moroccan students find internships: it gathers offers, scores them against a CV and drafts the cover letter.",
+      problem: "Internship offers in Morocco are spread over many job boards, and students end up sending the same generic letter everywhere. The goal was one place to search, compare and apply.",
       solution: [
-        { label: "AI Engine", text: "Integrated Groq AI for ultra-fast natural language processing to score CVs against job descriptions and generate personalized cover letters in seconds." },
-        { label: "Smart Scraping", text: "Developed a simultaneous search mechanism for major Moroccan and international job boards." },
-        { label: "Backend Architecture", text: "Leveraged Supabase for secure user data management and application tracking, with Vercel Serverless functions for scalable backend logic." },
-        { label: "User Experience", text: "Built with React and Vite for a high-performance, minimalist UI that includes a centralized dashboard for tracking application status." },
+        { label: "Search", text: "One search queries 13 sources in parallel, including Rekrute, Emploi.ma, Stagiaire.ma and LinkedIn. If a site is slow or down, the others still answer, and duplicate offers are removed." },
+        { label: "Matching", text: "Groq scores each offer against the CV and gives the reasons for and against, so the student sees why an offer fits." },
+        { label: "Applications", text: "Cover letters, interview preparation and outreach emails are drafted from the CV and the offer. A tracker follows each application." },
+        { label: "Data protection", text: "Accounts and data live in Supabase with Row Level Security. Recruiter contacts are only served to signed-in users." },
       ],
-      results: "A free-to-use platform that empowers students with data-driven insights and professional-grade application materials, significantly increasing their chances of landing a PFA or stage.",
+      results: "Online and free, with more than 60 registered accounts.",
+      facts: [
+        { value: "13", label: "job sources searched at the same time" },
+        { value: "60+", label: "registered accounts" },
+        { value: "8 s", label: "at most to wait for a slow job board" },
+      ],
+      limits: "Reading job boards depends on their page layout, so a redesign can break a source until it is updated. Automated checks on each source would be the next step.",
     },
     fr: {
-      intro: "InternIQ a été créé pour bousculer la recherche de stage manuelle et peu efficace. Il offre un pont automatisé et intelligent entre les étudiants et les recruteurs du marché marocain (Rekrute.ma, Emploi.ma, LinkedIn).",
-      problem: "La plupart des étudiants envoient des candidatures génériques qui obtiennent peu de réponses. L'objectif : un outil qui apporte une « vitesse x10 » en automatisant les phases de recherche, d'analyse et de personnalisation.",
+      intro: "InternIQ aide les étudiants marocains à trouver un stage : il rassemble les offres, les note par rapport au CV et prépare la lettre de motivation.",
+      problem: "Au Maroc, les offres de stage sont dispersées sur de nombreux sites, et les étudiants finissent par envoyer partout la même lettre générique. L'objectif : un seul endroit pour chercher, comparer et postuler.",
       solution: [
-        { label: "Moteur d'IA", text: "Intégration de Groq AI pour un traitement du langage naturel ultra-rapide : évaluer les CV par rapport aux offres et générer des lettres de motivation personnalisées en quelques secondes." },
-        { label: "Scraping intelligent", text: "Mécanisme de recherche simultanée sur les principaux sites d'emploi marocains et internationaux." },
-        { label: "Architecture backend", text: "Supabase pour la gestion sécurisée des données utilisateur et le suivi des candidatures, avec des fonctions serverless Vercel pour une logique backend évolutive." },
-        { label: "Expérience utilisateur", text: "Construit avec React et Vite pour une interface minimaliste et performante, avec un tableau de bord centralisé pour suivre l'état des candidatures." },
+        { label: "Recherche", text: "Une recherche interroge 13 sources en parallèle, dont Rekrute, Emploi.ma, Stagiaire.ma et LinkedIn. Si un site est lent ou en panne, les autres répondent quand même, et les doublons sont retirés." },
+        { label: "Correspondance", text: "Groq note chaque offre par rapport au CV et donne les points forts et les écarts : l'étudiant voit pourquoi une offre lui convient." },
+        { label: "Candidatures", text: "Lettres de motivation, préparation d'entretien et emails de contact sont rédigés à partir du CV et de l'offre. Un tableau suit chaque candidature." },
+        { label: "Protection des données", text: "Comptes et données sont dans Supabase avec Row Level Security. Les contacts des recruteurs ne sont visibles que par les utilisateurs connectés." },
       ],
-      results: "Une plateforme gratuite qui donne aux étudiants des analyses basées sur les données et des documents de candidature de niveau professionnel, et augmente nettement leurs chances de décrocher un PFA ou un stage.",
+      results: "En ligne et gratuit, avec plus de 60 comptes inscrits.",
+      facts: [
+        { value: "13", label: "sources d'offres interrogées en même temps" },
+        { value: "60+", label: "comptes inscrits" },
+        { value: "8 s", label: "d'attente au maximum pour un site lent" },
+      ],
+      limits: "La lecture des sites d'emploi dépend de leur mise en page : une refonte peut bloquer une source jusqu'à sa mise à jour. Des contrôles automatiques par source seraient la prochaine étape.",
     },
   },
   "11": {
@@ -175,10 +217,17 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
       solution: [
         { label: "How it works", text: "A file is registered at the counter, by mail or from the citizen portal and receives a tracking code automatically (format SK-YYYY-NNNNNN). The responsible division processes it and forwards it if needed, and every step is logged in the history. The citizen follows progress at any time with the code." },
         { label: "Security by design", text: "Access is restricted by role and by division at database level with PostgreSQL Row Level Security, not only in the interface. The history is append-only: events can never be edited or deleted. The citizen portal never shows phone, email or national ID, only the progress of the file." },
-        { label: "Smart assistance", text: "Each new file is analysed and a suggested type and priority are offered to the agent, always editable before validation. After a number of exchanges, a factual summary is generated automatically to speed up taking a file back over." },
+        { label: "Smart assistance", text: "Each new file is analysed and a suggested type and priority are offered to the agent, always editable before validation. After four events, a factual summary is generated automatically to speed up taking a file back over." },
+        { label: "Hardest problem", text: "Two access rules ended up calling each other in a loop. Testing with real user sessions instead of the administrator key exposed it, and dedicated database functions fixed it." },
         { label: "Bilingual interface", text: "French and Arabic, with a layout adapted to each reading direction. Roles: agent, division head and administrator, each seeing only what belongs to their function." },
       ],
-      results: "A working, deployed platform delivered as my 2026 PFA project for the Province of Sidi Kacem, combining a public tracking portal for citizens with a secured workspace for agents.",
+      results: "Deployed and delivered as my 2026 PFA, with a public tracking portal for citizens and a secured workspace for agents. After the first release I added legal deadlines, approval by the division head, reply templates and a monthly report.",
+      facts: [
+        { value: "6 weeks", label: "from the first idea to a deployed platform" },
+        { value: "11", label: "database tables, each protected by access rules" },
+        { value: "2", label: "languages on the public pages, French and right-to-left Arabic" },
+      ],
+      limits: "Checks were done by hand with demo accounts: automated tests and an external security review are the next steps.",
     },
     fr: {
       intro: "Un registre numérique pour la Province de Sidi Kacem qui suit les dossiers et le courrier administratifs du premier au dernier jour, partagé entre agents et citoyens. Réalisé dans le cadre de mon PFA en 2026.",
@@ -186,10 +235,17 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
       solution: [
         { label: "Fonctionnement", text: "Un dossier est enregistré au guichet, par courrier ou depuis le portail citoyen et reçoit automatiquement un code de suivi (format SK-AAAA-NNNNNN). La division concernée l'instruit et le transmet si besoin, et chaque étape est journalisée dans l'historique. Le citoyen suit l'avancement à tout moment avec son code." },
         { label: "Sécurité par conception", text: "L'accès est restreint par rôle et par division au niveau de la base de données avec PostgreSQL Row Level Security, et pas seulement dans l'interface. L'historique est en ajout seul : aucun événement ne peut être modifié ni supprimé. Le portail citoyen n'affiche jamais téléphone, email ou CIN, uniquement l'avancement du dossier." },
-        { label: "Aide intelligente", text: "Chaque nouveau dossier est analysé et une suggestion de type et de priorité est proposée à l'agent, toujours modifiable avant validation. Passé un certain nombre d'échanges, un résumé factuel se génère automatiquement pour accélérer la reprise d'un dossier." },
+        { label: "Aide intelligente", text: "Chaque nouveau dossier est analysé et une suggestion de type et de priorité est proposée à l'agent, toujours modifiable avant validation. Après quatre événements, un résumé factuel se génère automatiquement pour accélérer la reprise d'un dossier." },
+        { label: "Problème le plus difficile", text: "Deux règles d'accès s'appelaient en boucle. Les tests avec de vraies sessions utilisateur, plutôt qu'avec la clé administrateur, l'ont révélé, et des fonctions dédiées en base de données l'ont corrigé." },
         { label: "Interface bilingue", text: "Français et arabe, avec une mise en page adaptée au sens de lecture de chaque langue. Rôles : agent, chef de division et administrateur, chacun n'accédant qu'à ce qui relève de sa fonction." },
       ],
-      results: "Une plateforme fonctionnelle et déployée, livrée dans le cadre de mon PFA 2026 pour la Province de Sidi Kacem, qui associe un portail public de suivi pour les citoyens à un espace sécurisé pour les agents.",
+      results: "Déployée et livrée pour mon PFA 2026, avec un portail public de suivi pour les citoyens et un espace sécurisé pour les agents. Après la première version, j'ai ajouté les délais légaux, la validation par le chef de division, les modèles de réponse et un rapport mensuel.",
+      facts: [
+        { value: "6 semaines", label: "de la première idée à une plateforme déployée" },
+        { value: "11", label: "tables de base de données, chacune protégée par des règles d'accès" },
+        { value: "2", label: "langues sur les pages publiques, le français et l'arabe de droite à gauche" },
+      ],
+      limits: "Les vérifications ont été faites à la main avec des comptes de démonstration : des tests automatisés et une revue de sécurité externe sont les prochaines étapes.",
     },
   },
   "12": {
@@ -202,7 +258,13 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
         { label: "Download site", text: "Built with React, Vite, TypeScript and Tailwind CSS and published as a static site: six packages, each with its size and SHA-256, a note that the key is never sent to the site, and a version that still offers the downloads without JavaScript." },
         { label: "Quality checks", text: "Automated browser tests (Playwright) and accessibility checks (axe) run on the site, in light and dark themes." },
       ],
-      results: "Published online with six downloadable packages (three projects, for macOS and Windows). The site has no analytics, cookies, forms or backend, and no field for an API key. The launchers have not yet been tested on every platform.",
+      results: "Published online with six downloadable packages. The site has no analytics, cookies, forms or backend, and no field for an API key.",
+      facts: [
+        { value: "3", label: "assistants that cite their sources" },
+        { value: "6", label: "downloads, for macOS and Windows" },
+        { value: "18", label: "arXiv papers in the research assistant" },
+      ],
+      limits: "The launchers have not yet been tested on every platform.",
     },
     fr: {
       intro: "RAG Track est un ensemble de trois assistants de génération augmentée par la recherche (RAG) que chacun peut télécharger et exécuter sur son propre ordinateur, avec le site qui les présente et les distribue. Chaque assistant répond en citant ses sources.",
@@ -213,7 +275,13 @@ export const cases: Record<string, { en: Case; fr: Case }> = {
         { label: "Site de téléchargement", text: "Construit avec React, Vite, TypeScript et Tailwind CSS et publié comme site statique : six paquets, chacun avec sa taille et son SHA-256, une mention que la clé n'est jamais envoyée au site, et une version qui propose toujours les téléchargements sans JavaScript." },
         { label: "Contrôles qualité", text: "Des tests de navigateur automatisés (Playwright) et des contrôles d'accessibilité (axe) sont exécutés sur le site, en thèmes clair et sombre." },
       ],
-      results: "Publié en ligne avec six paquets à télécharger (trois projets, pour macOS et Windows). Le site n'a ni analytics, ni cookies, ni formulaires, ni backend, et aucun champ pour une clé API. Les lanceurs n'ont pas encore été testés sur toutes les plateformes.",
+      results: "Publié en ligne avec six paquets à télécharger. Le site n'a ni analytics, ni cookies, ni formulaires, ni backend, et aucun champ pour une clé API.",
+      facts: [
+        { value: "3", label: "assistants qui citent leurs sources" },
+        { value: "6", label: "téléchargements, pour macOS et Windows" },
+        { value: "18", label: "articles arXiv dans l'assistant de recherche" },
+      ],
+      limits: "Les lanceurs n'ont pas encore été testés sur toutes les plateformes.",
     },
   },
 };

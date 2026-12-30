@@ -147,19 +147,19 @@ export default function CertificateGallery({ files, labels, request }: { files: 
                 <div className={`min-h-0 flex-col border-zinc-800 lg:flex lg:border-r ${pane === "view" ? "hidden" : "flex"}`}>
                   <label className="relative block border-b border-zinc-800 p-3">
                     <span className="sr-only">{labels.certSearch}</span>
-                    <Search size={15} className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-zinc-500" aria-hidden />
+                    <Search size={15} className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-zinc-400" aria-hidden />
                     <input
                       value={q}
                       onChange={(e) => setQ(e.target.value)}
                       placeholder={labels.certSearch}
-                      className="h-10 w-full rounded-lg border border-zinc-800 bg-[#101012] pl-9 pr-3 text-sm text-zinc-100 placeholder:text-zinc-600 hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+                      className="h-10 w-full rounded-lg border border-zinc-800 bg-[#101012] pl-9 pr-3 text-sm text-zinc-100 placeholder:text-zinc-400 hover:border-zinc-600 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-accent"
                     />
                   </label>
                   <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
                     {shown.map((f, i) => (
                       <li key={f.slug}>
                         {(i === 0 || shown[i - 1].cat !== f.cat) && (
-                          <p className="px-3 pb-1 pt-3 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-zinc-500">{catName[f.cat]}</p>
+                          <p className="px-3 pb-1 pt-3 font-mono text-[0.75rem] uppercase tracking-[0.2em] text-zinc-400">{catName[f.cat]}</p>
                         )}
                         <button
                           type="button"
@@ -170,7 +170,7 @@ export default function CertificateGallery({ files, labels, request }: { files: 
                           <span className="block text-[0.9rem] font-medium leading-snug text-zinc-100">{f.title}</span>
                           <span className="mt-1.5 flex flex-wrap items-center gap-2">
                             <IssuerChip issuer={f.issuer} />
-                            <span className="font-mono text-[0.65rem] uppercase tracking-wider text-accent">{f.dateLabel}</span>
+                            <span className="font-mono text-[0.75rem] uppercase tracking-wider text-accent">{f.dateLabel}</span>
                           </span>
                         </button>
                       </li>
@@ -189,7 +189,7 @@ export default function CertificateGallery({ files, labels, request }: { files: 
                         </button>
                         <div className="min-w-0 flex-1 basis-60">
                           <p className="truncate text-[0.95rem] font-semibold text-white">{current.title}</p>
-                          <p className="truncate font-mono text-[0.65rem] uppercase tracking-wider text-zinc-400">
+                          <p className="truncate font-mono text-[0.75rem] uppercase tracking-wider text-zinc-400">
                             {current.issuer} <span className="text-accent">· {current.dateLabel}</span>
                           </p>
                         </div>

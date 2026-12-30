@@ -65,10 +65,10 @@ export default function Contact({ c }: { c: Content }) {
               >
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/5 text-white transition-colors group-hover:bg-accent group-hover:text-bg">{l.icon}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-zinc-500">{l.label}</span>
+                  <span className="block font-mono text-[0.75rem] uppercase tracking-[0.2em] text-zinc-400">{l.label}</span>
                   <span className="block truncate text-[0.95rem] text-zinc-100">{l.value}</span>
                 </span>
-                <ArrowUpRight size={18} className="text-zinc-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden />
+                <ArrowUpRight size={18} className="text-zinc-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden />
               </a>
             </li>
           ))}
@@ -85,7 +85,7 @@ export default function Contact({ c }: { c: Content }) {
       </div>
 
       <footer className="mt-24 border-t border-white/5 py-8 pb-28">
-        <p data-build="type" className="font-mono text-xs text-zinc-500">© 2026 Aymane Fakihi</p>
+        <p data-build="type" className="font-mono text-xs text-zinc-400">© 2026 Aymane Fakihi</p>
       </footer>
     </section>
   );

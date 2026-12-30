@@ -72,7 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const kicker = "font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent";
+const kicker = "font-mono text-[0.75rem] uppercase tracking-[0.2em] text-accent";
 
 export default async function AboutPage() {
   const lang: Lang = await getLang();
@@ -113,7 +113,7 @@ export default async function AboutPage() {
           <span className="hidden sm:inline">{profile.name}</span>
         </a>
         <div className="flex items-center gap-2">
-          <LangToggle />
+          <LangToggle lang={c.lang} />
           <a href={`${px}/#contact`} className="btn btn-primary btn-sm">{c.ui.nav.contact}</a>
         </div>
       </header>
@@ -138,7 +138,7 @@ export default async function AboutPage() {
           <dl className="mt-4 grid gap-x-8 gap-y-4 text-[1.02rem] leading-relaxed sm:grid-cols-[10rem_1fr]">
             {facts.map(([k, v]) => (
               <div key={k} className="contents">
-                <dt className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">{k}</dt>
+                <dt className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">{k}</dt>
                 <dd className="text-zinc-200">{v}</dd>
               </div>
             ))}
@@ -151,7 +151,7 @@ export default async function AboutPage() {
             {experience.map((e) => (
               <article key={`${e.org}-${e.dates}`}>
                 <h2 className="font-display text-2xl uppercase leading-tight text-white">{e.role}</h2>
-                <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-zinc-500">{e.org} · {e.place} · {e.dates}</p>
+                <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">{e.org} · {e.place} · {e.dates}</p>
                 <ul className="bullets mt-3 space-y-2 text-[1.02rem] leading-relaxed text-zinc-300">
                   {e.bullets.map((b) => (
                     <li key={b.slice(0, 30)}>{b}</li>
@@ -169,7 +169,7 @@ export default async function AboutPage() {
               <li key={`${e.title}-${e.dates}`} className="text-[1.02rem] leading-relaxed">
                 <span className="font-semibold text-white">{e.title}</span>
                 <span className="text-zinc-300"> · {e.detail}</span>
-                <span className="block font-mono text-xs uppercase tracking-[0.16em] text-zinc-500">{e.dates}{e.note ? ` · ${e.note}` : ""}</span>
+                <span className="block font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">{e.dates}{e.note ? ` · ${e.note}` : ""}</span>
               </li>
             ))}
           </ul>
@@ -180,7 +180,7 @@ export default async function AboutPage() {
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
             {c.skillGroups.map((g) => (
               <div key={g.title}>
-                <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-zinc-400">{g.title}</h2>
+                <h2 className="font-mono text-[0.75rem] uppercase tracking-[0.2em] text-zinc-400">{g.title}</h2>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {g.items.map((i) => (
                     <span key={i} className="chip">{i}</span>
@@ -196,7 +196,7 @@ export default async function AboutPage() {
           <ol className="mt-4 space-y-3 text-[1.02rem] leading-relaxed text-zinc-300">
             {c.principles.map((p, i) => (
               <li key={p}>
-                <span className="mr-3 font-display text-xl text-zinc-500">0{i + 1}</span>
+                <span className="mr-3 font-display text-xl text-zinc-400">0{i + 1}</span>
                 {p}
               </li>
             ))}

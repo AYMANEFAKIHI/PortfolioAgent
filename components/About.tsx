@@ -25,7 +25,7 @@ export default async function About({ c }: { c: Content }) {
           <div className="grid gap-3 sm:grid-cols-2">
             {skillGroups.map((g) => (
               <div key={g.title} data-build="pop" data-label="skills" className="card p-5">
-                <h3 className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent">{g.title}</h3>
+                <h3 className="font-mono text-[0.75rem] uppercase tracking-[0.2em] text-accent">{g.title}</h3>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {g.items.map((i) => (
                     <span key={i} className="chip">{i}</span>
@@ -36,7 +36,7 @@ export default async function About({ c }: { c: Content }) {
           </div>
         </div>
 
-        <h3 data-build="type" className="mt-20 font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{c.ui.principles}</h3>
+        <h3 data-build="type" className="mt-20 font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">{c.ui.principles}</h3>
         <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map((p, i) => (
             <li key={p} className="flex">

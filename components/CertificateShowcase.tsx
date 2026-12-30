@@ -26,12 +26,12 @@ export default function CertificateShowcase({ files, featured, labels }: { files
         </span>
         <div>
           <div className="font-display text-5xl leading-none text-white">{files.length}</div>
-          <div className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-zinc-400">{labels.certLabel}</div>
+          <div className="mt-1 font-mono text-[0.75rem] uppercase tracking-[0.18em] text-zinc-400">{labels.certLabel}</div>
         </div>
       </div>
 
       <div className="p-4">
-        <p className="px-2 pb-2 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-zinc-500">{labels.certFeatured}</p>
+        <p className="px-2 pb-2 font-mono text-[0.75rem] uppercase tracking-[0.2em] text-zinc-400">{labels.certFeatured}</p>
         <ul className="grid gap-2">
           {cards.map((f) => (
             <li key={f.slug}>
@@ -43,9 +43,9 @@ export default function CertificateShowcase({ files, featured, labels }: { files
                 <span className="min-w-0">
                   <IssuerChip issuer={f.issuer} />
                   <span className="mt-2 block text-[0.95rem] font-semibold leading-snug text-zinc-100">{f.title}</span>
-                  <span className="mt-1 block font-mono text-[0.65rem] uppercase tracking-wider text-accent">{f.dateLabel}</span>
+                  <span className="mt-1 block font-mono text-[0.75rem] uppercase tracking-wider text-accent">{f.dateLabel}</span>
                 </span>
-                <ArrowUpRight size={16} className="mt-1 shrink-0 text-zinc-500 transition-colors group-hover:text-accent" aria-hidden />
+                <ArrowUpRight size={16} className="mt-1 shrink-0 text-zinc-400 transition-colors group-hover:text-accent" aria-hidden />
               </button>
             </li>
           ))}
